@@ -1,7 +1,7 @@
 # NAME: ChinaMedia
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 09:40:00
+# UPDATED: 2026-11-30 10:54:20
 
 # Bilibili
 HOST-SUFFIX,acg.tv
@@ -87,3 +87,30 @@ HOST-SUFFIX,miguvideo.com
 HOST-SUFFIX,ixigua.com
 HOST-SUFFIX,pstatp.com
 HOST-SUFFIX,snssdk.com
+
+# --- 规则雷达自动发现 (2026-11-30) ---
+HOST-SUFFIX,bili23.cn
+HOST-SUFFIX,bilicomic.com
+HOST-SUFFIX,biligame.co
+HOST-SUFFIX,updream.cn
+HOST-SUFFIX,animetamashi.com
+HOST-SUFFIX,bili22.cn
+HOST-SUFFIX,anitama.net
+HOST-SUFFIX,biligame.com
+HOST-SUFFIX,biligo.com
+HOST-SUFFIX,biligame.net
+HOST-SUFFIX,bilicomics.com
+HOST-SUFFIX,bilibiligame.cn
+HOST-SUFFIX,bilibiligame.net
+HOST-SUFFIX,bilibilipay.com
+HOST-SUFFIX,bilibili.cc
+HOST-SUFFIX,bilibiligame.co
+HOST-SUFFIX,bili33.cn
+HOST-SUFFIX,huasheng.cn
+HOST-SUFFIX,animetamashi.cn
+HOST-SUFFIX,bili2233.cn
+HOST-SUFFIX,yo9.com
+HOST-SUFFIX,bilibilipay.cn
+HOST-SUFFIX,anitama.cn
+HOST-SUFFIX,dreamcast.hk
+HOST-SUFFIX,9xsecndns.cn

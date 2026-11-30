@@ -1,7 +1,7 @@
 # NAME: IPTVMainland
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 09:40:00
+# UPDATED: 2026-11-30 10:54:20
 
 # CCTV & State Media
 HOST-SUFFIX,cctv.cn
@@ -42,3 +42,32 @@ HOST-SUFFIX,aodianyun.com
 HOST-SUFFIX,v.myalicdn.com
 HOST-SUFFIX,chinamcache.com
 HOST-SUFFIX,alicdn.com.cn
+
+# --- 规则雷达自动发现 (2026-11-30) ---
+HOST-SUFFIX,tvcc.cn
+HOST-SUFFIX,cctvlibrary.com.cn
+HOST-SUFFIX,cntvwb.cn
+HOST-SUFFIX,chinalive.com
+HOST-SUFFIX,cctvlibrary.cn
+HOST-SUFFIX,zygbdszt.net.cn
+HOST-SUFFIX,xn--fiq53l90et9fpncc7joo6apn8a.cn
+HOST-SUFFIX,ipanda.com.cn
+HOST-SUFFIX,tvcc.com.cn
+HOST-SUFFIX,cnms.net.cn
+HOST-SUFFIX,cctv4g.com
+HOST-SUFFIX,zggbdszt.cn
+HOST-SUFFIX,cctvlib.com.cn
+HOST-SUFFIX,ipanda.cn
+HOST-SUFFIX,cctvpro.com.cn
+HOST-SUFFIX,xn--fiq53l6wcx3kp9bc7joo6apn8a.cn
+HOST-SUFFIX,cctvpro.cn
+HOST-SUFFIX,xn--kprv4ewxfr9cpxcc7joo6apn8a.cn
+HOST-SUFFIX,gjgbdszt.cn
+HOST-SUFFIX,zggbdszt.net.cn
+HOST-SUFFIX,gjgbdszt.net.cn
+HOST-SUFFIX,olympicchannelchina.cn
+HOST-SUFFIX,zggbdszt.com.cn
+HOST-SUFFIX,gjgbdszt.com.cn
+HOST-SUFFIX,cctvlib.cn
+HOST-SUFFIX,ipanda.net
+HOST-SUFFIX,citv.net.cn
