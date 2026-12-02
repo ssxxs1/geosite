@@ -1,10 +1,10 @@
 # NAME: Binance
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:20:35 UTC
+# UPDATED: 2026-12-02 12:02:45 UTC
 # HOST: 2
-# HOST-SUFFIX: 46
-# TOTAL: 48
+# HOST-SUFFIX: 47
+# TOTAL: 49
 
 HOST,zftksc.cdn-settings.appsflyersdk.com
 HOST,zftksc.launches.appsflyersdk.com
@@ -22,6 +22,7 @@ HOST-SUFFIX,binance.us
 HOST-SUFFIX,binance.vision
 HOST-SUFFIX,binanceapi.com
 HOST-SUFFIX,binancecnt.com
+HOST-SUFFIX,binancefuture.com
 HOST-SUFFIX,binanceru.net
 HOST-SUFFIX,binancezh.be
 HOST-SUFFIX,binancezh.biz

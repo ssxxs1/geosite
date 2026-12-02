@@ -1,13 +1,6 @@
 {
   "rules": [
     {
-      "domain": [
-        "playstation.com",
-        "playstation.net",
-        "playstationnetwork.com"
-      ]
-    },
-    {
       "domain_suffix": [
         "playstation.com",
         "playstation.net",

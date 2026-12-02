@@ -1,14 +1,14 @@
 # NAME: Facebook
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:20 UTC
+# UPDATED: 2026-12-02 12:02:44 UTC
 # HOST: 1
 # HOST-KEYWORD: 2
-# HOST-SUFFIX: 552
+# HOST-SUFFIX: 550
 # IP-ASN: 1
-# IP-CIDR: 102
+# IP-CIDR: 99
 # IP6-CIDR: 42
-# TOTAL: 700
+# TOTAL: 695
 
 HOST,fbcdn-a.akamaihd.net
 HOST-KEYWORD,facebook
@@ -48,7 +48,6 @@ HOST-SUFFIX,como-hackearfacebook.com
 HOST-SUFFIX,componentkit.org
 HOST-SUFFIX,crowdtangle.com
 HOST-SUFFIX,dacebook.com
-HOST-SUFFIX,developers.facebook.com
 HOST-SUFFIX,dlfacebook.com
 HOST-SUFFIX,dotfacebook.com
 HOST-SUFFIX,dotfacebook.net
@@ -370,7 +369,6 @@ HOST-SUFFIX,flow.dev
 HOST-SUFFIX,flow.org
 HOST-SUFFIX,flowtype.org
 HOST-SUFFIX,fmcebook.com
-HOST-SUFFIX,fna.fbcdn.net
 HOST-SUFFIX,fnacebook.com
 HOST-SUFFIX,fosebook.com
 HOST-SUFFIX,fpacebook.com
@@ -586,8 +584,7 @@ IP-CIDR,108.168.255.227/32,no-resolve
 IP-CIDR,108.177.8.0/21,no-resolve
 IP-CIDR,119.235.224.0/24,no-resolve
 IP-CIDR,119.235.232.0/24,no-resolve
-IP-CIDR,119.235.236.0/24,no-resolve
-IP-CIDR,119.235.237.0/24,no-resolve
+IP-CIDR,119.235.236.0/23,no-resolve
 IP-CIDR,129.134.0.0/17,no-resolve
 IP-CIDR,129.134.130.0/24,no-resolve
 IP-CIDR,129.134.132.0/24,no-resolve
@@ -633,8 +630,6 @@ IP-CIDR,163.77.136.0/23,no-resolve
 IP-CIDR,163.77.160.0/20,no-resolve
 IP-CIDR,169.45.248.118/32,no-resolve
 IP-CIDR,173.252.64.0/18,no-resolve
-IP-CIDR,173.252.64.0/19,no-resolve
-IP-CIDR,173.252.96.0/19,no-resolve
 IP-CIDR,179.60.192.0/22,no-resolve
 IP-CIDR,185.60.216.0/22,no-resolve
 IP-CIDR,185.89.216.0/22,no-resolve

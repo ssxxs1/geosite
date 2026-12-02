@@ -1,15 +1,15 @@
 # NAME: AI
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:45 UTC
+# UPDATED: 2026-12-02 12:02:52 UTC
 # HOST: 81
 # HOST-KEYWORD: 10
-# HOST-SUFFIX: 311
+# HOST-SUFFIX: 312
 # HOST-WILDCARD: 14
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP6-CIDR: 5
-# TOTAL: 458
+# TOTAL: 459
 
 HOST,account.jetbrains.com
 HOST,accounts.spacex.ai
@@ -340,6 +340,7 @@ HOST-SUFFIX,openaiapi-site.azureedge.net
 HOST-SUFFIX,openaiapi.com
 HOST-SUFFIX,openaicom.imgix.net
 HOST-SUFFIX,openart.ai
+HOST-SUFFIX,opencode.ai
 HOST-SUFFIX,openrouter.ai
 HOST-SUFFIX,optimizationguide-pa.googleapis.com
 HOST-SUFFIX,perplexity.ai

@@ -1,16 +1,17 @@
 # NAME: YouTube
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:44:21 UTC
-# HOST: 3
+# UPDATED: 2026-12-02 12:02:52 UTC
+# HOST: 4
 # HOST-KEYWORD: 1
-# HOST-SUFFIX: 180
+# HOST-SUFFIX: 179
 # HOST-WILDCARD: 3
 # IP-CIDR: 2
 # IP6-CIDR: 1
-# USER-AGENT: 2
-# TOTAL: 192
+# USER-AGENT: 7
+# TOTAL: 197
 
+HOST,music.youtube.com
 HOST,youtubei.googleapis.com
 HOST,yt3.ggpht.com
 HOST,yt3.googleusercontent.com
@@ -193,7 +194,6 @@ HOST-SUFFIX,youtubei.googleapis.com
 HOST-SUFFIX,youtubekids.com
 HOST-SUFFIX,youtubemobilesupport.com
 HOST-SUFFIX,yt.be
-HOST-SUFFIX,yt3.ggpht.com
 HOST-SUFFIX,ytimg.com
 HOST-WILDCARD,youtube.*
 HOST-WILDCARD,youtube.*.*
@@ -201,5 +201,10 @@ HOST-WILDCARD,youtube.com.*
 IP-CIDR,172.110.32.0/21,no-resolve
 IP-CIDR,216.73.80.0/20,no-resolve
 IP6-CIDR,2620:120:e000::/40,no-resolve
+USER-AGENT,*YouTubeMusic*,YouTube
+USER-AGENT,*com.google.ios.youtubemusic*,YouTube
 USER-AGENT,*youtube*,YouTube
 USER-AGENT,YouTube*,YouTube
+USER-AGENT,YouTubeMusic*,YouTube
+USER-AGENT,com.google.ios.youtube*,YouTube
+USER-AGENT,com.google.ios.youtubemusic*,YouTube

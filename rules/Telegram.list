@@ -1,21 +1,25 @@
 # NAME: Telegram
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:20:34 UTC
+# UPDATED: 2026-12-02 12:02:44 UTC
+# HOST: 2
 # HOST-KEYWORD: 1
-# HOST-SUFFIX: 24
+# HOST-SUFFIX: 25
 # IP-ASN: 5
-# IP-CIDR: 25
-# IP6-CIDR: 7
-# TOTAL: 62
+# IP-CIDR: 13
+# IP6-CIDR: 5
+# TOTAL: 51
 
-HOST-KEYWORD,telegram
+HOST,api.imem.app
+HOST,api.swiftgram.app
+HOST-KEYWORD,nicegram
 HOST-SUFFIX,cdn-telegram.org
 HOST-SUFFIX,comments.app
 HOST-SUFFIX,contest.com
 HOST-SUFFIX,fragment.com
 HOST-SUFFIX,graph.org
 HOST-SUFFIX,legra.ph
+HOST-SUFFIX,mbrx.app
 HOST-SUFFIX,quiz.directory
 HOST-SUFFIX,stel.com
 HOST-SUFFIX,t.me
@@ -42,32 +46,18 @@ IP-ASN,62041
 IP-CIDR,109.239.140.0/24,no-resolve
 IP-CIDR,139.59.210.98/32,no-resolve
 IP-CIDR,149.154.160.0/20,no-resolve
-IP-CIDR,149.154.160.0/22,no-resolve
-IP-CIDR,149.154.164.0/22,no-resolve
-IP-CIDR,149.154.168.0/22,no-resolve
-IP-CIDR,149.154.172.0/22,no-resolve
 IP-CIDR,185.76.151.0/24,no-resolve
-IP-CIDR,194.221.250.50/32,no-resolve
 IP-CIDR,196.55.216.167/32,no-resolve
-IP-CIDR,5.28.195.1/32,no-resolve
-IP-CIDR,5.28.195.2/32,no-resolve
+IP-CIDR,5.28.192.0/18,no-resolve
 IP-CIDR,91.105.192.0/23,no-resolve
 IP-CIDR,91.108.0.0/16,no-resolve
-IP-CIDR,91.108.12.0/22,no-resolve
 IP-CIDR,91.108.16.0/21,no-resolve
-IP-CIDR,91.108.16.0/22,no-resolve
-IP-CIDR,91.108.20.0/22,no-resolve
-IP-CIDR,91.108.20.0/23,no-resolve
 IP-CIDR,91.108.4.0/22,no-resolve
 IP-CIDR,91.108.56.0/22,no-resolve
-IP-CIDR,91.108.56.0/23,no-resolve
 IP-CIDR,91.108.8.0/21,no-resolve
-IP-CIDR,91.108.8.0/22,no-resolve
 IP-CIDR,95.161.64.0/20,no-resolve
 IP6-CIDR,2001:67c:4e8::/48,no-resolve
 IP6-CIDR,2001:b28:f23c::/47,no-resolve
-IP6-CIDR,2001:b28:f23c::/48,no-resolve
-IP6-CIDR,2001:b28:f23d::/48,no-resolve
 IP6-CIDR,2001:b28:f23f::/48,no-resolve
-IP6-CIDR,2a0a:f280:203::/48,no-resolve
+IP6-CIDR,2a0a:f280::/29,no-resolve
 IP6-CIDR,2a0a:f280::/32,no-resolve

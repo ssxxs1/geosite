@@ -1,10 +1,10 @@
 # NAME: EA
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:20:28 UTC
+# UPDATED: 2026-12-02 12:02:43 UTC
 # HOST: 8
-# HOST-SUFFIX: 165
-# TOTAL: 173
+# HOST-SUFFIX: 163
+# TOTAL: 171
 
 HOST,cloudsync-prod.s3.amazonaws.com
 HOST,ea.tt.omtrdc.net
@@ -141,7 +141,6 @@ HOST-SUFFIX,popcap.com
 HOST-SUFFIX,projectapex.com
 HOST-SUFFIX,pvzgw2.com
 HOST-SUFFIX,pvzheroes.com
-HOST-SUFFIX,rtm.tnt-ea.com
 HOST-SUFFIX,seaofsolitude.com
 HOST-SUFFIX,simcity-buildit.com
 HOST-SUFFIX,simcity.com
@@ -149,7 +148,6 @@ HOST-SUFFIX,skate2.com
 HOST-SUFFIX,spearhead.kr
 HOST-SUFFIX,speedhunters.com
 HOST-SUFFIX,spore.com
-HOST-SUFFIX,ssl-lvlt.cdn.ea.com
 HOST-SUFFIX,ssx3.com
 HOST-SUFFIX,starwarsbattlefront.com
 HOST-SUFFIX,starwarsbattlefront2.com

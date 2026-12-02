@@ -1,10 +1,10 @@
 # NAME: EA
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 07:57:30
+# UPDATED: 2026-12-02 12:02:43
 # DOMAIN: 8
-# DOMAIN-SUFFIX: 165
-# TOTAL: 173
+# DOMAIN-SUFFIX: 163
+# TOTAL: 171
 
 payload:
 - DOMAIN,cloudsync-prod.s3.amazonaws.com
@@ -142,7 +142,6 @@ payload:
 - DOMAIN-SUFFIX,projectapex.com
 - DOMAIN-SUFFIX,pvzgw2.com
 - DOMAIN-SUFFIX,pvzheroes.com
-- DOMAIN-SUFFIX,rtm.tnt-ea.com
 - DOMAIN-SUFFIX,seaofsolitude.com
 - DOMAIN-SUFFIX,simcity-buildit.com
 - DOMAIN-SUFFIX,simcity.com
@@ -150,7 +149,6 @@ payload:
 - DOMAIN-SUFFIX,spearhead.kr
 - DOMAIN-SUFFIX,speedhunters.com
 - DOMAIN-SUFFIX,spore.com
-- DOMAIN-SUFFIX,ssl-lvlt.cdn.ea.com
 - DOMAIN-SUFFIX,ssx3.com
 - DOMAIN-SUFFIX,starwarsbattlefront.com
 - DOMAIN-SUFFIX,starwarsbattlefront2.com

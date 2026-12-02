@@ -1,16 +1,17 @@
 # NAME: YouTube
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 07:57:55
-# DOMAIN: 3
+# UPDATED: 2026-12-02 12:02:52
+# DOMAIN: 4
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 180
+# DOMAIN-SUFFIX: 179
 # DOMAIN-WILDCARD: 3
 # IP-CIDR: 2
 # IP-CIDR6: 1
 # TOTAL: 190
 
 payload:
+- DOMAIN,music.youtube.com
 - DOMAIN,youtubei.googleapis.com
 - DOMAIN,yt3.ggpht.com
 - DOMAIN,yt3.googleusercontent.com
@@ -193,7 +194,6 @@ payload:
 - DOMAIN-SUFFIX,youtubekids.com
 - DOMAIN-SUFFIX,youtubemobilesupport.com
 - DOMAIN-SUFFIX,yt.be
-- DOMAIN-SUFFIX,yt3.ggpht.com
 - DOMAIN-SUFFIX,ytimg.com
 - DOMAIN-WILDCARD,youtube.*
 - DOMAIN-WILDCARD,youtube.*.*

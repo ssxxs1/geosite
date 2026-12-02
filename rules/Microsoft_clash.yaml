@@ -1,14 +1,15 @@
 # NAME: Microsoft
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 08:33:47
-# DOMAIN: 124
+# UPDATED: 2026-12-02 12:02:42
+# DOMAIN: 142
 # DOMAIN-KEYWORD: 4
-# DOMAIN-SUFFIX: 782
+# DOMAIN-SUFFIX: 762
 # DOMAIN-WILDCARD: 1
-# TOTAL: 911
+# TOTAL: 909
 
 payload:
+- DOMAIN,aurora-customization-usw2.lithium.com
 - DOMAIN,az764295.vo.msecnd.net
 - DOMAIN,azure.microsoft.com
 - DOMAIN,azuremarketplace.microsoft.com
@@ -17,10 +18,13 @@ payload:
 - DOMAIN,azurestackhub.download.prss.microsoft.com
 - DOMAIN,azurestackhubuat.download.prss.microsoft.com
 - DOMAIN,b.c2r.ts.cdn.office.net
+- DOMAIN,bg.v4.a.dl.ws.microsoft.com
+- DOMAIN,bg4.v4.a.dl.ws.microsoft.com
 - DOMAIN,bingsettingssearch.trafficmanager.net
 - DOMAIN,bj1.api.bing.com
 - DOMAIN,builds.dotnet.microsoft.com
 - DOMAIN,cbdstest.download.prss.microsoft.com
+- DOMAIN,cdn.marketplaceimages.windowsphone.com
 - DOMAIN,cn.windowssearch.com
 - DOMAIN,collaborate.download.prss.microsoft.com
 - DOMAIN,collaborateppe.download.prss.microsoft.com
@@ -35,6 +39,7 @@ payload:
 - DOMAIN,dc.services.visualstudio.com
 - DOMAIN,default.exp-tas.com
 - DOMAIN,developer.microsoft.com
+- DOMAIN,docs.microsoft.com
 - DOMAIN,dotnetcli.trafficmanager.net
 - DOMAIN,download.microsoft.com
 - DOMAIN,download.visualstudio.microsoft.com
@@ -43,7 +48,9 @@ payload:
 - DOMAIN,dtlgalleryint.cloudapp.net
 - DOMAIN,edge.activity.windows.com
 - DOMAIN,edge.microsoft.com
+- DOMAIN,emoi-cncdn.bing.com
 - DOMAIN,f.c2r.ts.cdn.office.net
+- DOMAIN,fs.microsoft.com
 - DOMAIN,github-api.arkoselabs.com
 - DOMAIN,github-cloud.s3.amazonaws.com
 - DOMAIN,github-production-release-asset-2e65be.s3.amazonaws.com
@@ -68,6 +75,8 @@ payload:
 - DOMAIN,msdn.download.prss.microsoft.com
 - DOMAIN,msdprod-ad.download.prss.microsoft.com
 - DOMAIN,msedge.api.cdp.microsoft.com
+- DOMAIN,msgr.dlservice.microsoft.com
+- DOMAIN,msgruser.dlservice.microsoft.com
 - DOMAIN,msproduct.download.prss.microsoft.com
 - DOMAIN,mwf-service.akamaized.net
 - DOMAIN,myvs.download.prss.microsoft.com
@@ -78,6 +87,7 @@ payload:
 - DOMAIN,officecdn.microsoft.com
 - DOMAIN,officemkt.download.prss.microsoft.com
 - DOMAIN,officemktuat.download.prss.microsoft.com
+- DOMAIN,oneclient.sfx.ms
 - DOMAIN,oneocsp.microsoft.com
 - DOMAIN,osrelease.download.prss.microsoft.com
 - DOMAIN,packages.microsoft.com
@@ -106,11 +116,14 @@ payload:
 - DOMAIN,productionresultssa9.blob.core.windows.net
 - DOMAIN,psg-int-centralus.cloudapp.net
 - DOMAIN,psg-int-eastus.cloudapp.net
+- DOMAIN,qh.dlservice.microsoft.com
 - DOMAIN,rink.hockeyapp.net
 - DOMAIN,rsm.download.prss.microsoft.com
 - DOMAIN,rt.services.visualstudio.com
 - DOMAIN,sdx.microsoft.com
 - DOMAIN,shell.cdn.office.net
+- DOMAIN,silverlight.dlservice.microsoft.com
+- DOMAIN,slupdate.dlservice.microsoft.com
 - DOMAIN,software.download.prss.microsoft.com
 - DOMAIN,statics-marketingsites-eas-ms-com.akamaized.net
 - DOMAIN,statics-marketingsites-eus-ms-com.akamaized.net
@@ -122,6 +135,7 @@ payload:
 - DOMAIN,sundry-star-net-geo.trafficmanager.net
 - DOMAIN,surface.download.prss.microsoft.com
 - DOMAIN,surface.downloads.prss.microsoft.com
+- DOMAIN,teams.events.data.microsoft.com
 - DOMAIN,vlportal.download.prss.microsoft.com
 - DOMAIN,volic.download.prss.microsoft.com
 - DOMAIN,vscode-sync-insiders.trafficmanager.net
@@ -132,7 +146,11 @@ payload:
 - DOMAIN,vsmarketplacebadge.apphb.com
 - DOMAIN,vz.download.prss.microsoft.com
 - DOMAIN,windbg.download.prss.microsoft.com
+- DOMAIN,wl.dlservice.microsoft.com
+- DOMAIN,wscont1.apps.microsoft.com
+- DOMAIN,wscont2.apps.microsoft.com
 - DOMAIN,www.microsoft.com
+- DOMAIN,xb.dlservice.microsoft.com
 - DOMAIN-KEYWORD,1drv
 - DOMAIN-KEYWORD,microsoft
 - DOMAIN-KEYWORD,onedrive
@@ -303,7 +321,6 @@ payload:
 - DOMAIN-SUFFIX,biying.cn
 - DOMAIN-SUFFIX,biying.com
 - DOMAIN-SUFFIX,biying.com.cn
-- DOMAIN-SUFFIX,bj1.api.bing.com
 - DOMAIN-SUFFIX,blazor.net
 - DOMAIN-SUFFIX,blueaggrestore.com
 - DOMAIN-SUFFIX,bluecloudprod.com
@@ -335,9 +352,7 @@ payload:
 - DOMAIN-SUFFIX,codethemicrobit.com
 - DOMAIN-SUFFIX,collector.github.com
 - DOMAIN-SUFFIX,copilot-stg.com
-- DOMAIN-SUFFIX,copilot.cloud.microsoft
 - DOMAIN-SUFFIX,copilot.com
-- DOMAIN-SUFFIX,copilot.microsoft.com
 - DOMAIN-SUFFIX,cortana.ai
 - DOMAIN-SUFFIX,cortanaanalytics.com
 - DOMAIN-SUFFIX,cortanaskills.com
@@ -360,8 +375,6 @@ payload:
 - DOMAIN-SUFFIX,docs.com
 - DOMAIN-SUFFIX,doom.com
 - DOMAIN-SUFFIX,dot.net
-- DOMAIN-SUFFIX,download.microsoft.com
-- DOMAIN-SUFFIX,download.visualstudio.microsoft.com
 - DOMAIN-SUFFIX,download.windowsupdate.com
 - DOMAIN-SUFFIX,dwh5.com
 - DOMAIN-SUFFIX,dynamics.cn
@@ -370,7 +383,6 @@ payload:
 - DOMAIN-SUFFIX,edgesuite.net
 - DOMAIN-SUFFIX,efproject.net
 - DOMAIN-SUFFIX,elderscrolls.com
-- DOMAIN-SUFFIX,emoi-cncdn.bing.com
 - DOMAIN-SUFFIX,engkoo.com
 - DOMAIN-SUFFIX,evoke-windowsservices-tas.msedge
 - DOMAIN-SUFFIX,exp-tas.com
@@ -456,7 +468,6 @@ payload:
 - DOMAIN-SUFFIX,latampartneruniversity.com
 - DOMAIN-SUFFIX,live.cn
 - DOMAIN-SUFFIX,live.com
-- DOMAIN-SUFFIX,live.com.akadns.net
 - DOMAIN-SUFFIX,live.com.au
 - DOMAIN-SUFFIX,live.eu
 - DOMAIN-SUFFIX,live.net
@@ -501,7 +512,6 @@ payload:
 - DOMAIN-SUFFIX,microsoft.ch
 - DOMAIN-SUFFIX,microsoft.cl
 - DOMAIN-SUFFIX,microsoft.com
-- DOMAIN-SUFFIX,microsoft.com.akadns.net
 - DOMAIN-SUFFIX,microsoft.com.nsatc.net
 - DOMAIN-SUFFIX,microsoft.cz
 - DOMAIN-SUFFIX,microsoft.de
@@ -541,7 +551,6 @@ payload:
 - DOMAIN-SUFFIX,microsoftadvertisingregionalawards.com
 - DOMAIN-SUFFIX,microsoftaffiliates.com
 - DOMAIN-SUFFIX,microsoftapp.net
-- DOMAIN-SUFFIX,microsoftapps.azurewebsites.net
 - DOMAIN-SUFFIX,microsoftazuread-sso.com
 - DOMAIN-SUFFIX,microsoftazuresponsorships.com
 - DOMAIN-SUFFIX,microsoftazurestatus.cn
@@ -710,7 +719,6 @@ payload:
 - DOMAIN-SUFFIX,o365weve-ppe.com
 - DOMAIN-SUFFIX,o365weve.com
 - DOMAIN-SUFFIX,oaspapps.com
-- DOMAIN-SUFFIX,oaspapps.com.akadns.net
 - DOMAIN-SUFFIX,octocaptcha.com
 - DOMAIN-SUFFIX,office.com
 - DOMAIN-SUFFIX,office.net
@@ -725,14 +733,11 @@ payload:
 - DOMAIN-SUFFIX,officeppe.net
 - DOMAIN-SUFFIX,officewebapps.cn
 - DOMAIN-SUFFIX,omniroot.com
-- DOMAIN-SUFFIX,oneclient.sfx.ms
 - DOMAIN-SUFFIX,onecollector.cloudapp.aria
-- DOMAIN-SUFFIX,onecollector.cloudapp.aria.akadns.net
 - DOMAIN-SUFFIX,onedrive.co
 - DOMAIN-SUFFIX,onedrive.co.uk
 - DOMAIN-SUFFIX,onedrive.com
 - DOMAIN-SUFFIX,onedrive.eu
-- DOMAIN-SUFFIX,onedrive.live.com
 - DOMAIN-SUFFIX,onedrive.net
 - DOMAIN-SUFFIX,onedrive.org
 - DOMAIN-SUFFIX,onenote.com
@@ -752,11 +757,9 @@ payload:
 - DOMAIN-SUFFIX,outlookgroups.ms
 - DOMAIN-SUFFIX,outlookmobile.com
 - DOMAIN-SUFFIX,ovi.com.cn
-- DOMAIN-SUFFIX,p.sfx.ms
 - DOMAIN-SUFFIX,passport.net
 - DOMAIN-SUFFIX,pbiwebcontent.cn
 - DOMAIN-SUFFIX,phonefactor.net
-- DOMAIN-SUFFIX,photos.live.com
 - DOMAIN-SUFFIX,pixapp.net
 - DOMAIN-SUFFIX,playfab.com
 - DOMAIN-SUFFIX,playfabapi.cn
@@ -798,7 +801,6 @@ payload:
 - DOMAIN-SUFFIX,sharepoint.com
 - DOMAIN-SUFFIX,sharepointonline.com
 - DOMAIN-SUFFIX,signalr.net
-- DOMAIN-SUFFIX,skydrive.wns.windows.com
 - DOMAIN-SUFFIX,skype-edf.akadns.net
 - DOMAIN-SUFFIX,skype.com
 - DOMAIN-SUFFIX,skype.net
@@ -820,9 +822,6 @@ payload:
 - DOMAIN-SUFFIX,statics-marketingsites-eus-ms-com.akamaized.net
 - DOMAIN-SUFFIX,statics-marketingsites-neu-ms-com.akamaized.net
 - DOMAIN-SUFFIX,statics-marketingsites-wcus-ms-com.akamaized.net
-- DOMAIN-SUFFIX,storage.live.com
-- DOMAIN-SUFFIX,storage.msn.com
-- DOMAIN-SUFFIX,store-images.s-microsoft.com
 - DOMAIN-SUFFIX,successwithteams.com
 - DOMAIN-SUFFIX,surface.com
 - DOMAIN-SUFFIX,svc.ms
@@ -841,12 +840,12 @@ payload:
 - DOMAIN-SUFFIX,th.bing.com
 - DOMAIN-SUFFIX,thegithubshop.com
 - DOMAIN-SUFFIX,timelinestoryteller.com
-- DOMAIN-SUFFIX,tlu.dl.delivery.mp.microsoft.com
 - DOMAIN-SUFFIX,trafficmanager.cn
 - DOMAIN-SUFFIX,trafficmanager.net
 - DOMAIN-SUFFIX,translatetheweb.com
 - DOMAIN-SUFFIX,trustcenter.cn
 - DOMAIN-SUFFIX,tryfunctions.com
+- DOMAIN-SUFFIX,unity3dcloud.cn
 - DOMAIN-SUFFIX,unlocklimitlesslearning.com
 - DOMAIN-SUFFIX,userpxt.io
 - DOMAIN-SUFFIX,uservoice.com
@@ -876,7 +875,6 @@ payload:
 - DOMAIN-SUFFIX,windows-int.net
 - DOMAIN-SUFFIX,windows-ppe.net
 - DOMAIN-SUFFIX,windows.com
-- DOMAIN-SUFFIX,windows.com.akadns.net
 - DOMAIN-SUFFIX,windows.net
 - DOMAIN-SUFFIX,windows.nl
 - DOMAIN-SUFFIX,windows8.hk

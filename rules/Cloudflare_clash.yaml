@@ -1,11 +1,11 @@
 # NAME: Cloudflare
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:34
-# DOMAIN-SUFFIX: 77
+# UPDATED: 2026-12-02 12:02:49
+# DOMAIN-SUFFIX: 76
 # IP-CIDR: 837
 # IP-CIDR6: 79
-# TOTAL: 993
+# TOTAL: 992
 
 payload:
 - DOMAIN-SUFFIX,argotunnel.com
@@ -77,7 +77,6 @@ payload:
 - DOMAIN-SUFFIX,imagedelivery.net
 - DOMAIN-SUFFIX,isbgpsafeyet.com
 - DOMAIN-SUFFIX,one.one.one
-- DOMAIN-SUFFIX,one.one.one.one
 - DOMAIN-SUFFIX,pacloudflare.com
 - DOMAIN-SUFFIX,pages.dev
 - DOMAIN-SUFFIX,r2.dev

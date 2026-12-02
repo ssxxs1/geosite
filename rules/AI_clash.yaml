@@ -1,15 +1,15 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:45
+# UPDATED: 2026-12-02 12:02:52
 # DOMAIN: 81
 # DOMAIN-KEYWORD: 10
-# DOMAIN-SUFFIX: 311
+# DOMAIN-SUFFIX: 312
 # DOMAIN-WILDCARD: 14
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP-CIDR6: 5
-# TOTAL: 458
+# TOTAL: 459
 
 payload:
 - DOMAIN,account.jetbrains.com
@@ -341,6 +341,7 @@ payload:
 - DOMAIN-SUFFIX,openaiapi.com
 - DOMAIN-SUFFIX,openaicom.imgix.net
 - DOMAIN-SUFFIX,openart.ai
+- DOMAIN-SUFFIX,opencode.ai
 - DOMAIN-SUFFIX,openrouter.ai
 - DOMAIN-SUFFIX,optimizationguide-pa.googleapis.com
 - DOMAIN-SUFFIX,perplexity.ai

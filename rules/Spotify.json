@@ -10,16 +10,14 @@
         "cdn-spotify-experiments.conductrics.com",
         "heads-ak-spotify-com.akamaized.net",
         "heads4-ak-spotify-com.akamaized.net",
+        "spotify.com.edgesuite.net",
         "spotify.map.fastly.net",
         "spotify.map.fastlylb.net"
       ]
     },
     {
       "domain_keyword": [
-        "-spotify-",
-        "-spotify-com",
-        "spotify",
-        "spotify.com"
+        "spotify"
       ]
     },
     {
@@ -45,12 +43,14 @@
         "spotifyforbrands.com",
         "spotifyforvendors.com",
         "spotifyjobs.com",
+        "spotifynewsroom.jp",
         "spotilocal.com",
         "tospotify.com"
       ]
     },
     {
       "ip_cidr": [
+        "104.154.127.126/32",
         "35.186.224.47/32"
       ]
     }

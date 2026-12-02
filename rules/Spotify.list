@@ -1,11 +1,11 @@
 # NAME: Spotify
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:21:02 UTC
-# HOST: 10
-# HOST-KEYWORD: 4
-# HOST-SUFFIX: 23
-# IP-CIDR: 1
+# UPDATED: 2026-12-02 12:02:52 UTC
+# HOST: 11
+# HOST-KEYWORD: 1
+# HOST-SUFFIX: 24
+# IP-CIDR: 2
 # USER-AGENT: 1
 # TOTAL: 39
 
@@ -17,12 +17,10 @@ HOST,bloodhound.spotify.com
 HOST,cdn-spotify-experiments.conductrics.com
 HOST,heads-ak-spotify-com.akamaized.net
 HOST,heads4-ak-spotify-com.akamaized.net
+HOST,spotify.com.edgesuite.net
 HOST,spotify.map.fastly.net
 HOST,spotify.map.fastlylb.net
-HOST-KEYWORD,-spotify-
-HOST-KEYWORD,-spotify-com
 HOST-KEYWORD,spotify
-HOST-KEYWORD,spotify.com
 HOST-SUFFIX,audio-ak-spotify-com.akamaized.net
 HOST-SUFFIX,byspotify.com
 HOST-SUFFIX,heads4-ak-spotify-com.akamaized.net
@@ -44,7 +42,9 @@ HOST-SUFFIX,spotifycodes.com
 HOST-SUFFIX,spotifyforbrands.com
 HOST-SUFFIX,spotifyforvendors.com
 HOST-SUFFIX,spotifyjobs.com
+HOST-SUFFIX,spotifynewsroom.jp
 HOST-SUFFIX,spotilocal.com
 HOST-SUFFIX,tospotify.com
+IP-CIDR,104.154.127.126/32,no-resolve
 IP-CIDR,35.186.224.47/32,no-resolve
 USER-AGENT,Spotify*,Spotify

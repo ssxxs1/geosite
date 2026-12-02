@@ -1,11 +1,11 @@
 # NAME: Cloudflare
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:34 UTC
-# HOST-SUFFIX: 77
+# UPDATED: 2026-12-02 12:02:49 UTC
+# HOST-SUFFIX: 76
 # IP-CIDR: 837
 # IP6-CIDR: 79
-# TOTAL: 993
+# TOTAL: 992
 
 HOST-SUFFIX,argotunnel.com
 HOST-SUFFIX,browser.run
@@ -76,7 +76,6 @@ HOST-SUFFIX,foundationdns.org
 HOST-SUFFIX,imagedelivery.net
 HOST-SUFFIX,isbgpsafeyet.com
 HOST-SUFFIX,one.one.one
-HOST-SUFFIX,one.one.one.one
 HOST-SUFFIX,pacloudflare.com
 HOST-SUFFIX,pages.dev
 HOST-SUFFIX,r2.dev

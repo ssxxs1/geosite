@@ -1,14 +1,14 @@
 # NAME: Facebook
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:20
+# UPDATED: 2026-12-02 12:02:44
 # DOMAIN: 1
 # DOMAIN-KEYWORD: 2
-# DOMAIN-SUFFIX: 552
+# DOMAIN-SUFFIX: 550
 # IP-ASN: 1
-# IP-CIDR: 102
+# IP-CIDR: 99
 # IP-CIDR6: 42
-# TOTAL: 700
+# TOTAL: 695
 
 payload:
 - DOMAIN,fbcdn-a.akamaihd.net
@@ -49,7 +49,6 @@ payload:
 - DOMAIN-SUFFIX,componentkit.org
 - DOMAIN-SUFFIX,crowdtangle.com
 - DOMAIN-SUFFIX,dacebook.com
-- DOMAIN-SUFFIX,developers.facebook.com
 - DOMAIN-SUFFIX,dlfacebook.com
 - DOMAIN-SUFFIX,dotfacebook.com
 - DOMAIN-SUFFIX,dotfacebook.net
@@ -371,7 +370,6 @@ payload:
 - DOMAIN-SUFFIX,flow.org
 - DOMAIN-SUFFIX,flowtype.org
 - DOMAIN-SUFFIX,fmcebook.com
-- DOMAIN-SUFFIX,fna.fbcdn.net
 - DOMAIN-SUFFIX,fnacebook.com
 - DOMAIN-SUFFIX,fosebook.com
 - DOMAIN-SUFFIX,fpacebook.com
@@ -587,8 +585,7 @@ payload:
 - IP-CIDR,108.177.8.0/21,no-resolve
 - IP-CIDR,119.235.224.0/24,no-resolve
 - IP-CIDR,119.235.232.0/24,no-resolve
-- IP-CIDR,119.235.236.0/24,no-resolve
-- IP-CIDR,119.235.237.0/24,no-resolve
+- IP-CIDR,119.235.236.0/23,no-resolve
 - IP-CIDR,129.134.0.0/17,no-resolve
 - IP-CIDR,129.134.130.0/24,no-resolve
 - IP-CIDR,129.134.132.0/24,no-resolve
@@ -634,8 +631,6 @@ payload:
 - IP-CIDR,163.77.160.0/20,no-resolve
 - IP-CIDR,169.45.248.118/32,no-resolve
 - IP-CIDR,173.252.64.0/18,no-resolve
-- IP-CIDR,173.252.64.0/19,no-resolve
-- IP-CIDR,173.252.96.0/19,no-resolve
 - IP-CIDR,179.60.192.0/22,no-resolve
 - IP-CIDR,185.60.216.0/22,no-resolve
 - IP-CIDR,185.89.216.0/22,no-resolve

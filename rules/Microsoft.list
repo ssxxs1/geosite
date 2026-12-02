@@ -1,14 +1,15 @@
 # NAME: Microsoft
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:43:48 UTC
-# HOST: 124
+# UPDATED: 2026-12-02 12:02:42 UTC
+# HOST: 142
 # HOST-KEYWORD: 4
-# HOST-SUFFIX: 782
+# HOST-SUFFIX: 762
 # HOST-WILDCARD: 1
 # USER-AGENT: 3
-# TOTAL: 914
+# TOTAL: 912
 
+HOST,aurora-customization-usw2.lithium.com
 HOST,az764295.vo.msecnd.net
 HOST,azure.microsoft.com
 HOST,azuremarketplace.microsoft.com
@@ -17,10 +18,13 @@ HOST,azuremigratetest.download.prss.microsoft.com
 HOST,azurestackhub.download.prss.microsoft.com
 HOST,azurestackhubuat.download.prss.microsoft.com
 HOST,b.c2r.ts.cdn.office.net
+HOST,bg.v4.a.dl.ws.microsoft.com
+HOST,bg4.v4.a.dl.ws.microsoft.com
 HOST,bingsettingssearch.trafficmanager.net
 HOST,bj1.api.bing.com
 HOST,builds.dotnet.microsoft.com
 HOST,cbdstest.download.prss.microsoft.com
+HOST,cdn.marketplaceimages.windowsphone.com
 HOST,cn.windowssearch.com
 HOST,collaborate.download.prss.microsoft.com
 HOST,collaborateppe.download.prss.microsoft.com
@@ -35,6 +39,7 @@ HOST,dc.applicationinsights.azure.com
 HOST,dc.services.visualstudio.com
 HOST,default.exp-tas.com
 HOST,developer.microsoft.com
+HOST,docs.microsoft.com
 HOST,dotnetcli.trafficmanager.net
 HOST,download.microsoft.com
 HOST,download.visualstudio.microsoft.com
@@ -43,7 +48,9 @@ HOST,dreamsparkuat.download.prss.microsoft.com
 HOST,dtlgalleryint.cloudapp.net
 HOST,edge.activity.windows.com
 HOST,edge.microsoft.com
+HOST,emoi-cncdn.bing.com
 HOST,f.c2r.ts.cdn.office.net
+HOST,fs.microsoft.com
 HOST,github-api.arkoselabs.com
 HOST,github-cloud.s3.amazonaws.com
 HOST,github-production-release-asset-2e65be.s3.amazonaws.com
@@ -68,6 +75,8 @@ HOST,mscrl.microsoft.com
 HOST,msdn.download.prss.microsoft.com
 HOST,msdprod-ad.download.prss.microsoft.com
 HOST,msedge.api.cdp.microsoft.com
+HOST,msgr.dlservice.microsoft.com
+HOST,msgruser.dlservice.microsoft.com
 HOST,msproduct.download.prss.microsoft.com
 HOST,mwf-service.akamaized.net
 HOST,myvs.download.prss.microsoft.com
@@ -78,6 +87,7 @@ HOST,officecdn-microsoft-com.akamaized.net
 HOST,officecdn.microsoft.com
 HOST,officemkt.download.prss.microsoft.com
 HOST,officemktuat.download.prss.microsoft.com
+HOST,oneclient.sfx.ms
 HOST,oneocsp.microsoft.com
 HOST,osrelease.download.prss.microsoft.com
 HOST,packages.microsoft.com
@@ -106,11 +116,14 @@ HOST,productionresultssa8.blob.core.windows.net
 HOST,productionresultssa9.blob.core.windows.net
 HOST,psg-int-centralus.cloudapp.net
 HOST,psg-int-eastus.cloudapp.net
+HOST,qh.dlservice.microsoft.com
 HOST,rink.hockeyapp.net
 HOST,rsm.download.prss.microsoft.com
 HOST,rt.services.visualstudio.com
 HOST,sdx.microsoft.com
 HOST,shell.cdn.office.net
+HOST,silverlight.dlservice.microsoft.com
+HOST,slupdate.dlservice.microsoft.com
 HOST,software.download.prss.microsoft.com
 HOST,statics-marketingsites-eas-ms-com.akamaized.net
 HOST,statics-marketingsites-eus-ms-com.akamaized.net
@@ -122,6 +135,7 @@ HOST,storeedgefd.dsx.mp.microsoft.com
 HOST,sundry-star-net-geo.trafficmanager.net
 HOST,surface.download.prss.microsoft.com
 HOST,surface.downloads.prss.microsoft.com
+HOST,teams.events.data.microsoft.com
 HOST,vlportal.download.prss.microsoft.com
 HOST,volic.download.prss.microsoft.com
 HOST,vscode-sync-insiders.trafficmanager.net
@@ -132,7 +146,11 @@ HOST,vscode.search.windows.net
 HOST,vsmarketplacebadge.apphb.com
 HOST,vz.download.prss.microsoft.com
 HOST,windbg.download.prss.microsoft.com
+HOST,wl.dlservice.microsoft.com
+HOST,wscont1.apps.microsoft.com
+HOST,wscont2.apps.microsoft.com
 HOST,www.microsoft.com
+HOST,xb.dlservice.microsoft.com
 HOST-KEYWORD,1drv
 HOST-KEYWORD,microsoft
 HOST-KEYWORD,onedrive
@@ -303,7 +321,6 @@ HOST-SUFFIX,bingworld.com
 HOST-SUFFIX,biying.cn
 HOST-SUFFIX,biying.com
 HOST-SUFFIX,biying.com.cn
-HOST-SUFFIX,bj1.api.bing.com
 HOST-SUFFIX,blazor.net
 HOST-SUFFIX,blueaggrestore.com
 HOST-SUFFIX,bluecloudprod.com
@@ -335,9 +352,7 @@ HOST-SUFFIX,cn.mm.bing.net
 HOST-SUFFIX,codethemicrobit.com
 HOST-SUFFIX,collector.github.com
 HOST-SUFFIX,copilot-stg.com
-HOST-SUFFIX,copilot.cloud.microsoft
 HOST-SUFFIX,copilot.com
-HOST-SUFFIX,copilot.microsoft.com
 HOST-SUFFIX,cortana.ai
 HOST-SUFFIX,cortanaanalytics.com
 HOST-SUFFIX,cortanaskills.com
@@ -360,8 +375,6 @@ HOST-SUFFIX,dl.delivery.mp.microsoft.com
 HOST-SUFFIX,docs.com
 HOST-SUFFIX,doom.com
 HOST-SUFFIX,dot.net
-HOST-SUFFIX,download.microsoft.com
-HOST-SUFFIX,download.visualstudio.microsoft.com
 HOST-SUFFIX,download.windowsupdate.com
 HOST-SUFFIX,dwh5.com
 HOST-SUFFIX,dynamics.cn
@@ -370,7 +383,6 @@ HOST-SUFFIX,e-msedge.net
 HOST-SUFFIX,edgesuite.net
 HOST-SUFFIX,efproject.net
 HOST-SUFFIX,elderscrolls.com
-HOST-SUFFIX,emoi-cncdn.bing.com
 HOST-SUFFIX,engkoo.com
 HOST-SUFFIX,evoke-windowsservices-tas.msedge
 HOST-SUFFIX,exp-tas.com
@@ -456,7 +468,6 @@ HOST-SUFFIX,l-msedge.net
 HOST-SUFFIX,latampartneruniversity.com
 HOST-SUFFIX,live.cn
 HOST-SUFFIX,live.com
-HOST-SUFFIX,live.com.akadns.net
 HOST-SUFFIX,live.com.au
 HOST-SUFFIX,live.eu
 HOST-SUFFIX,live.net
@@ -501,7 +512,6 @@ HOST-SUFFIX,microsoft.cat
 HOST-SUFFIX,microsoft.ch
 HOST-SUFFIX,microsoft.cl
 HOST-SUFFIX,microsoft.com
-HOST-SUFFIX,microsoft.com.akadns.net
 HOST-SUFFIX,microsoft.com.nsatc.net
 HOST-SUFFIX,microsoft.cz
 HOST-SUFFIX,microsoft.de
@@ -541,7 +551,6 @@ HOST-SUFFIX,microsoftadvertising.com
 HOST-SUFFIX,microsoftadvertisingregionalawards.com
 HOST-SUFFIX,microsoftaffiliates.com
 HOST-SUFFIX,microsoftapp.net
-HOST-SUFFIX,microsoftapps.azurewebsites.net
 HOST-SUFFIX,microsoftazuread-sso.com
 HOST-SUFFIX,microsoftazuresponsorships.com
 HOST-SUFFIX,microsoftazurestatus.cn
@@ -710,7 +719,6 @@ HOST-SUFFIX,o365weve-dev.com
 HOST-SUFFIX,o365weve-ppe.com
 HOST-SUFFIX,o365weve.com
 HOST-SUFFIX,oaspapps.com
-HOST-SUFFIX,oaspapps.com.akadns.net
 HOST-SUFFIX,octocaptcha.com
 HOST-SUFFIX,office.com
 HOST-SUFFIX,office.net
@@ -725,14 +733,11 @@ HOST-SUFFIX,officeplus.cn
 HOST-SUFFIX,officeppe.net
 HOST-SUFFIX,officewebapps.cn
 HOST-SUFFIX,omniroot.com
-HOST-SUFFIX,oneclient.sfx.ms
 HOST-SUFFIX,onecollector.cloudapp.aria
-HOST-SUFFIX,onecollector.cloudapp.aria.akadns.net
 HOST-SUFFIX,onedrive.co
 HOST-SUFFIX,onedrive.co.uk
 HOST-SUFFIX,onedrive.com
 HOST-SUFFIX,onedrive.eu
-HOST-SUFFIX,onedrive.live.com
 HOST-SUFFIX,onedrive.net
 HOST-SUFFIX,onedrive.org
 HOST-SUFFIX,onenote.com
@@ -752,11 +757,9 @@ HOST-SUFFIX,outlook.com
 HOST-SUFFIX,outlookgroups.ms
 HOST-SUFFIX,outlookmobile.com
 HOST-SUFFIX,ovi.com.cn
-HOST-SUFFIX,p.sfx.ms
 HOST-SUFFIX,passport.net
 HOST-SUFFIX,pbiwebcontent.cn
 HOST-SUFFIX,phonefactor.net
-HOST-SUFFIX,photos.live.com
 HOST-SUFFIX,pixapp.net
 HOST-SUFFIX,playfab.com
 HOST-SUFFIX,playfabapi.cn
@@ -798,7 +801,6 @@ HOST-SUFFIX,sharepoint.cn
 HOST-SUFFIX,sharepoint.com
 HOST-SUFFIX,sharepointonline.com
 HOST-SUFFIX,signalr.net
-HOST-SUFFIX,skydrive.wns.windows.com
 HOST-SUFFIX,skype-edf.akadns.net
 HOST-SUFFIX,skype.com
 HOST-SUFFIX,skype.net
@@ -820,9 +822,6 @@ HOST-SUFFIX,statics-marketingsites-eas-ms-com.akamaized.net
 HOST-SUFFIX,statics-marketingsites-eus-ms-com.akamaized.net
 HOST-SUFFIX,statics-marketingsites-neu-ms-com.akamaized.net
 HOST-SUFFIX,statics-marketingsites-wcus-ms-com.akamaized.net
-HOST-SUFFIX,storage.live.com
-HOST-SUFFIX,storage.msn.com
-HOST-SUFFIX,store-images.s-microsoft.com
 HOST-SUFFIX,successwithteams.com
 HOST-SUFFIX,surface.com
 HOST-SUFFIX,svc.ms
@@ -841,12 +840,12 @@ HOST-SUFFIX,tfsallin.net
 HOST-SUFFIX,th.bing.com
 HOST-SUFFIX,thegithubshop.com
 HOST-SUFFIX,timelinestoryteller.com
-HOST-SUFFIX,tlu.dl.delivery.mp.microsoft.com
 HOST-SUFFIX,trafficmanager.cn
 HOST-SUFFIX,trafficmanager.net
 HOST-SUFFIX,translatetheweb.com
 HOST-SUFFIX,trustcenter.cn
 HOST-SUFFIX,tryfunctions.com
+HOST-SUFFIX,unity3dcloud.cn
 HOST-SUFFIX,unlocklimitlesslearning.com
 HOST-SUFFIX,userpxt.io
 HOST-SUFFIX,uservoice.com
@@ -876,7 +875,6 @@ HOST-SUFFIX,what-fan.net
 HOST-SUFFIX,windows-int.net
 HOST-SUFFIX,windows-ppe.net
 HOST-SUFFIX,windows.com
-HOST-SUFFIX,windows.com.akadns.net
 HOST-SUFFIX,windows.net
 HOST-SUFFIX,windows.nl
 HOST-SUFFIX,windows8.hk
