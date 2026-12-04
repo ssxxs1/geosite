@@ -12,15 +12,65 @@ from script.rule_filter import (
     is_valid_domain_or_suffix,
 )
 from main import (
+    ConversionError,
     build_quantumult_x_list,
     cleanup_orphaned_outputs,
     convert_source,
+    main as build_main,
     parse_rule_entry,
     resolve_base_name,
 )
+from script.convert_to_mrs import convert_yaml_to_mrs
 
 
 class TestRuleFilter(unittest.TestCase):
+    def test_strict_build_does_not_restore_a_partial_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            links = root / "links.txt"
+            links.write_text("Private/Missing.list\n", encoding="utf-8")
+            with mock.patch("main.parse_source", side_effect=ConversionError("unavailable")), mock.patch(
+                "main.fetch_release_file"
+            ) as fetch:
+                self.assertEqual(build_main(["--links", str(links), "--output", str(root), "--strict"]), 1)
+            fetch.assert_not_called()
+
+    def test_srs_failure_preserves_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "Sample.list"
+            output = root / "rules"
+            output.mkdir()
+            source.write_text("HOST,new.example.com\n", encoding="utf-8")
+            baseline = {"Sample.json": b"old JSON", "Sample.srs": b"old SRS"}
+            for name, content in baseline.items():
+                (output / name).write_bytes(content)
+            with self.assertRaises(ConversionError):
+                convert_source(str(source), output, mock.Mock(),
+                               sing_box_command="/usr/bin/false", compile_mrs=False)
+            self.assertEqual({p.name: p.read_bytes() for p in output.iterdir()}, baseline)
+
+    def test_partial_mrs_failure_preserves_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "Sample_clash.yaml"
+            source.write_text("payload:\n- DOMAIN,example.com\n- IP-CIDR,192.0.2.0/24\n")
+            old_domain = root / "Sample_domain.mrs"
+            old_domain.write_bytes(b"old domain")
+
+            def compile_domain(_rules, target, *_args):
+                target.write_bytes(b"new domain")
+
+            with mock.patch("script.convert_to_mrs.compile_and_verify_domain_mrs",
+                            side_effect=compile_domain), mock.patch(
+                "script.convert_to_mrs.compile_and_verify_ip_mrs", side_effect=ValueError("failed")
+            ), mock.patch("script.convert_to_mrs.fetch_release_file", return_value=True) as fetch:
+                with self.assertRaisesRegex(ValueError, "failed"):
+                    convert_yaml_to_mrs(source, root)
+            fetch.assert_not_called()
+            self.assertEqual(old_domain.read_bytes(), b"old domain")
+            self.assertFalse((root / "Sample_ip.mrs").exists())
+
     def test_single_label_suffixes_and_domains(self):
         # Whitelisted single-labels must pass
         self.assertTrue(is_valid_domain_or_suffix("domain-suffix", "cn"))

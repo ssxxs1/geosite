@@ -27,35 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python3
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.10"
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests pyyaml urllib3 python-dateutil
-
-      - name: Install sing-box
-        run: |
-          SING_BOX_VERSION="1.14.4"
-          SING_BOX_SHA256="699a1b510aa4396b2176d32d1181920399ebf1e267835da6f3b598d0f7c24968"
-          curl -sSL --retry 3 --retry-delay 2 -o sing-box.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
-          echo "${SING_BOX_SHA256}  sing-box.tar.gz" | sha256sum -c -
-          tar -xzf sing-box.tar.gz
-          sudo mv "sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/
-          rm -rf "sing-box-${SING_BOX_VERSION}-linux-amd64" sing-box.tar.gz
-
-      - name: Install mihomo
-        run: |
-          MIHOMO_VERSION="v1.19.33"
-          MIHOMO_SHA256="132f6f3edf9a65e62f04853aed3358472e0b2b7666daa8419edfa2ddf5bb6323"
-          curl -sSL --retry 3 --retry-delay 2 -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
-          echo "${MIHOMO_SHA256}  mihomo.gz" | sha256sum -c -
-          gzip -d mihomo.gz
-          chmod +x mihomo
-          sudo mv mihomo /usr/local/bin/mihomo
+      - uses: ./.github/actions/setup-rule-toolchain
 
       - name: Run unit tests
         run: |
@@ -68,10 +40,10 @@ jobs:
             FLAGS="--allow-large-shrink"
           fi
           python script/generate_ai.py $FLAGS
-          python main.py --skip-mrs
-          python script/convert_to_mrs.py
+          python main.py --strict
           test -s Private/AI.list
           test -s rules/AI.json
+          test -s rules/AI.list
           test -s rules/AI.srs
           test -s rules/AI_domain.mrs
           test -s rules/AI_ip.mrs

@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 import requests
 import yaml
 
-from script.convert_to_mrs import convert_yaml_to_mrs, fetch_release_file
+from script.convert_to_mrs import convert_yaml_to_mrs, fetch_release_file, publish_outputs
 from script.magicrule_resolver import MagicRuleResolver
 from script.rule_filter import (
     is_blocked_ai_rule,
@@ -124,6 +124,10 @@ def resolve_base_name(source: str) -> str:
 
 
 class ConversionError(RuntimeError):
+    pass
+
+
+class SourceError(ConversionError):
     pass
 
 
@@ -360,62 +364,6 @@ def sort_dict(obj):
     return obj
 
 
-def write_temp_text(destination: Path, content: str) -> Path:
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent, text=True)
-    with os.fdopen(fd, "w", encoding="utf-8") as handle:
-        handle.write(content)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.chmod(name, 0o644)
-    return Path(name)
-
-
-def publish_outputs(staged: list[tuple[Path, Path]]) -> None:
-    # 过滤掉内容未发生任何改变的文件，保留原始 mtime 并避免触发任何文件系统/Git 变动事件
-    effective_staged: list[tuple[Path, Path]] = []
-    for temporary, destination in staged:
-        if destination.exists():
-            try:
-                if destination.read_bytes() == temporary.read_bytes():
-                    temporary.unlink(missing_ok=True)
-                    continue
-            except Exception:
-                pass
-        effective_staged.append((temporary, destination))
-
-    if not effective_staged:
-        return
-
-    backups: list[tuple[Path, Path]] = []
-    published: list[Path] = []
-    try:
-        for _temporary, destination in effective_staged:
-            if destination.exists():
-                backup = destination.with_name(f".{destination.name}.{os.getpid()}.bak")
-                os.replace(destination, backup)
-                backups.append((backup, destination))
-        for temporary, destination in effective_staged:
-            os.replace(temporary, destination)
-            published.append(destination)
-    except Exception:
-        for destination in published:
-            try:
-                destination.unlink()
-            except FileNotFoundError:
-                pass
-        for backup, destination in reversed(backups):
-            if backup.exists():
-                os.replace(backup, destination)
-        raise
-    finally:
-        for backup, _destination in backups:
-            try:
-                backup.unlink()
-            except FileNotFoundError:
-                pass
-
-
 def build_sing_box_json(converted: Iterable[tuple[str, str]]) -> str:
     grouped: dict[str, set[str]] = {}
     for kind, value in converted:
@@ -562,6 +510,30 @@ def build_quantumult_x_list(
     return header + "\n".join(unique_entries) + "\n"
 
 
+def compile_srs_file(command: str, source: Path, destination: Path) -> None:
+    try:
+        subprocess.run(
+            [command, "rule-set", "compile", "--output", str(destination), str(source)],
+            check=True, capture_output=True, text=True, timeout=120,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise ConversionError(f"sing-box compilation failed: {exc.stderr.strip() or exc}") from exc
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ConversionError(f"sing-box compilation failed: {exc}") from exc
+    if not destination.is_file() or not destination.stat().st_size:
+        raise ConversionError(f"sing-box produced no data for {destination.name}")
+
+
+def publish_ruleset(staging: Path, output_dir: Path, base_name: str, compile_mrs: bool) -> None:
+    staged: list[tuple[Path | None, Path]] = [(p, output_dir / p.name) for p in staging.iterdir()]
+    if compile_mrs:
+        for suffix in (".mrs", "_domain.mrs", "_ip.mrs"):
+            name = f"{base_name}{suffix}"
+            if not (staging / name).exists():
+                staged.append((None, output_dir / name))
+    publish_outputs(staged)
+
+
 def fallback_recover_source(
     base_name: str,
     output_directory: Path,
@@ -569,56 +541,28 @@ def fallback_recover_source(
     repo: str = "ssxxs1/geosite",
     mihomo_command: str = "mihomo",
     compile_mrs: bool = True,
+    sing_box_command: str = "sing-box",
+    compile_srs: bool = True,
 ) -> bool:
-    """
-    CI / GitHub Actions 冗余兜底恢复策略：
-    当上游源拉取失败或解析异常时，直接从上一次打包发布的 GitHub Release 中拉取备份：
-    1. 优先从 GitHub Latest Release 下载 _clash.yaml、.json、.srs
-    2. 若成功拉回 _clash.yaml，基于此 YAML 尝试转换/校验 .mrs
-    3. 若无法转换，则直接从 Release 把上一次打包好的 .mrs 复制下载过来
-    """
-    clash_path = output_directory / f"{base_name}_clash.yaml"
-    json_path = output_directory / f"{base_name}.json"
-    srs_path = output_directory / f"{base_name}.srs"
-    qx_path = output_directory / f"{base_name}.list"
-
-    print(f"[Release兜底] 源规则不可用，正在从 GitHub Release ({repo}) 拉取 {base_name} 上次发布的规则备份...")
-
-    recovered = False
-    for fname, fpath in [
-        (f"{base_name}_clash.yaml", clash_path),
-        (f"{base_name}.json", json_path),
-        (f"{base_name}.srs", srs_path),
-        (f"{base_name}.list", qx_path),
-    ]:
-        if fetch_release_file(fname, fpath, session=session, repo=repo):
-            recovered = True
-
-    # 针对 MRS：若有了 YAML 则尝试重新编译出 MRS；若失败则直接从 Release 拉取 .mrs
-    mrs_ready = False
-    if compile_mrs and clash_path.exists() and clash_path.stat().st_size > 0:
-        try:
-            mrs_stat = convert_yaml_to_mrs(
-                clash_path,
-                output_directory,
-                mihomo_cmd=mihomo_command,
-                verify=True,
-                session=session,
-                repo=repo,
-            )
-            print(f"[Release兜底] 基于 Release YAML 成功生成 MRS: {', '.join(mrs_stat['files'])}")
-            mrs_ready = True
-            recovered = True
-        except Exception as exc:
-            print(f"[Release兜底] MRS 转换失败 ({exc})，直接从 Release 拉取上次发布的 .mrs 文件...", file=sys.stderr)
-
-    if not mrs_ready:
-        for target_mrs in [f"{base_name}.mrs", f"{base_name}_domain.mrs", f"{base_name}_ip.mrs"]:
-            dest = output_directory / target_mrs
-            if fetch_release_file(target_mrs, dest, session=session, repo=repo):
-                recovered = True
-
-    return recovered
+    """Restore the previous Release's text inputs and rebuild their enabled binaries."""
+    print(f"[Release兜底] 恢复 {base_name} 的规则集")
+    try:
+        with tempfile.TemporaryDirectory(prefix=".rules-", dir=output_directory) as directory:
+            staging = Path(directory)
+            for suffix in (".json", "_clash.yaml", ".list"):
+                name = f"{base_name}{suffix}"
+                if not fetch_release_file(name, staging / name, session=session, repo=repo):
+                    raise ConversionError(f"Release 缺少 {name}")
+            if compile_srs:
+                compile_srs_file(sing_box_command, staging / f"{base_name}.json",
+                                 staging / f"{base_name}.srs")
+            if compile_mrs:
+                convert_yaml_to_mrs(staging / f"{base_name}_clash.yaml", staging, mihomo_command)
+            publish_ruleset(staging, output_directory, base_name, compile_mrs)
+    except Exception as exc:
+        print(f"[Release兜底] {base_name} 恢复失败: {exc}", file=sys.stderr)
+        return False
+    return True
 
 
 def convert_source(
@@ -631,7 +575,10 @@ def convert_source(
     compile_mrs: bool = True,
     repo: str = "ssxxs1/geosite",
 ) -> Path:
-    raw_rules = parse_source(source, session)
+    try:
+        raw_rules = parse_source(source, session)
+    except (ConversionError, OSError, ValueError, requests.RequestException) as exc:
+        raise SourceError(str(exc)) from exc
     base_name = resolve_base_name(source)
 
     # 仅针对 MetaCubeX 官方纯域名源合并同名 GeoIP 伴侣（超阈值跳过以防误代理）与 MagicRule 互补规则
@@ -692,91 +639,40 @@ def convert_source(
     sing_box_rules, sing_box_stats = convert_for_target(rules, "sing-box")
     mihomo_rules, mihomo_stats = convert_for_target(rules, "mihomo")
 
-    json_path = output_directory / f"{base_name}.json"
-    srs_path = output_directory / f"{base_name}.srs"
-    clash_path = output_directory / f"{base_name}_clash.yaml"
-    qx_path = output_directory / f"{base_name}.list"
+    for target, stats in (("sing-box", sing_box_stats), ("mihomo", mihomo_stats)):
+        accounted = stats["emitted"] + sum(
+            value for key, value in stats.items() if key.startswith("skipped:")
+        )
+        if accounted != len(rules):
+            raise ConversionError(f"{target}: unaccounted rules while converting {source}")
 
-    json_temp = write_temp_text(json_path, build_sing_box_json(sing_box_rules))
-    clash_temp = write_temp_text(clash_path, build_mihomo_yaml(mihomo_rules, base_name, existing_path=clash_path))
-    qx_temp = write_temp_text(qx_path, build_quantumult_x_list(rules, base_name, existing_path=qx_path))
-    srs_temp = srs_path.with_name(f".{srs_path.name}.{os.getpid()}.tmp")
-
-    srs_compiled = False
-    if compile_srs:
-        try:
-            subprocess.run(
-                [sing_box_command, "rule-set", "compile", "--output", str(srs_temp), str(json_temp)],
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-            if srs_temp.exists() and srs_temp.stat().st_size > 0:
-                srs_compiled = True
-            else:
-                print(f"[警告] sing-box 未生成有效 .srs，保留现有版本", file=sys.stderr)
-        except Exception as exc:
-            print(f"[警告] sing-box 编译 .srs 失败 ({exc})，不阻断 Clash 与 MRS 生成", file=sys.stderr)
-
-    staged = [(json_temp, json_path), (clash_temp, clash_path), (qx_temp, qx_path)]
-    if srs_compiled:
-        staged.append((srs_temp, srs_path))
-    elif not srs_path.exists():
-        # 如果 sing-box 编译失败且本地无旧版 .srs，尝试从 Release 兜底拉取旧版 .srs
-        fetch_release_file(srs_path.name, srs_path, session=session, repo=repo)
-
-    try:
-        publish_outputs(staged)
-    except Exception:
-        for temporary in (json_temp, clash_temp, qx_temp, srs_temp):
-            try:
-                temporary.unlink()
-            except FileNotFoundError:
-                pass
-        raise
-
-    accounted_sing_box = sing_box_stats["emitted"] + sum(
-        value for key, value in sing_box_stats.items() if key.startswith("skipped:")
-    )
-    accounted_mihomo = mihomo_stats["emitted"] + sum(
-        value for key, value in mihomo_stats.items() if key.startswith("skipped:")
-    )
-    if accounted_sing_box != len(rules) or accounted_mihomo != len(rules):
-        raise ConversionError(f"unaccounted rules while converting {source}")
-
-    print(f"[生成] sing-box JSON : {json_path}")
-    if srs_compiled:
-        print(f"[生成] sing-box SRS  : {srs_path}")
-    elif srs_path.exists() and srs_path.stat().st_size > 0:
-        print(f"[保底] sing-box SRS  : {srs_path}（保留历史/Release版本）")
-    else:
-        print(f"[跳过] sing-box SRS  : {srs_path}（--skip-srs 或编译失败）")
-
-    print(f"[生成] Clash YAML    : {clash_path}")
-    print(f"[生成] QuantumultX   : {qx_path}")
-
-    if compile_mrs:
-        try:
-            mrs_stat = convert_yaml_to_mrs(
-                clash_path,
-                output_directory,
-                mihomo_cmd=mihomo_command,
-                verify=True,
-                session=session,
-                repo=repo,
-            )
-            print(f"[生成] Mihomo MRS    : {', '.join(mrs_stat['files'])}")
-        except Exception as exc:
-            print(f"[跳过] Mihomo MRS    : {exc}（未能编译 .mrs）", file=sys.stderr)
-    else:
-        print(f"[跳过] Mihomo MRS    : （--skip-mrs）")
+    output_directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".rules-", dir=output_directory) as directory:
+        staging = Path(directory)
+        json_path = staging / f"{base_name}.json"
+        clash_path = staging / f"{base_name}_clash.yaml"
+        qx_path = staging / f"{base_name}.list"
+        json_path.write_text(build_sing_box_json(sing_box_rules), encoding="utf-8")
+        clash_path.write_text(build_mihomo_yaml(
+            mihomo_rules, base_name, existing_path=output_directory / clash_path.name,
+        ), encoding="utf-8")
+        qx_path.write_text(build_quantumult_x_list(
+            rules, base_name, existing_path=output_directory / qx_path.name,
+        ), encoding="utf-8")
+        if compile_srs:
+            compile_srs_file(sing_box_command, json_path, staging / f"{base_name}.srs")
+        if compile_mrs:
+            convert_yaml_to_mrs(clash_path, staging, mihomo_command, session=session, repo=repo)
+        generated = sorted(p.name for p in staging.iterdir())
+        publish_ruleset(staging, output_directory, base_name, compile_mrs)
+    print(f"[生成] {base_name}: {', '.join(generated)}")
 
     print(
         f"[统计] {base_name}: input={len(rules)} "
         f"sing-box={dict(sorted(sing_box_stats.items()))} "
         f"mihomo={dict(sorted(mihomo_stats.items()))}"
     )
-    return json_path
+    return output_directory / json_path.name
 
 
 def cleanup_orphaned_outputs(output_dir: Path, active_names: set[str]) -> list[str]:
@@ -833,6 +729,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="disable TLS certificate verification for local environments with a broken CA store",
     )
+    parser.add_argument("--strict", action="store_true", help="fail instead of restoring a previous Release")
     args = parser.parse_args(argv)
 
     session = requests.Session()
@@ -843,6 +740,9 @@ def main(argv: list[str] | None = None) -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     sources = load_links(Path(args.links))
+    if not sources:
+        print(f"[错误] 无规则源: {args.links}", file=sys.stderr)
+        return 1
     success_sources = []
     recovered_sources = []
     failed_sources = []
@@ -863,13 +763,15 @@ def main(argv: list[str] | None = None) -> int:
             success_sources.append(base_name)
         except Exception as exc:
             print(f"[错误] 源规则处理失败 [{base_name}] ({source}): {exc}", file=sys.stderr)
-            recovered = fallback_recover_source(
+            recovered = isinstance(exc, SourceError) and not args.strict and fallback_recover_source(
                 base_name,
                 output_dir,
                 session,
                 repo=args.repo,
                 mihomo_command=args.mihomo,
                 compile_mrs=not args.skip_mrs,
+                sing_box_command=args.sing_box,
+                compile_srs=not args.skip_srs,
             )
             if recovered:
                 recovered_sources.append(base_name)

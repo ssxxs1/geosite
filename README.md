@@ -57,6 +57,8 @@ python3 script/generate_ai.py
 python3 main.py
 ```
 
+发布工作流使用 `python3 main.py --strict`，必需来源或编译失败时阻断发布。每个规则集先在临时目录编译，整套通过后才替换对应产物。PR 检查以只读权限运行单测并重新编译本地规则源。由巡检工作流创建或更新的 PR，GitHub 可能要求有写权限的成员批准运行检查。
+
 ---
 
 ## 📦 输出格式说明

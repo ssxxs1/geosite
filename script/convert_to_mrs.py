@@ -40,6 +40,48 @@ def fetch_release_file(
     return False
 
 
+def publish_outputs(staged: list[tuple[Path | None, Path]]) -> None:
+    """Replace changed artifacts and remove obsolete ones, with rollback on failure."""
+    effective_staged: list[tuple[Path | None, Path]] = []
+    for temporary, destination in staged:
+        if temporary is None and not destination.exists():
+            continue
+        if temporary is not None and destination.exists():
+            if destination.read_bytes() == temporary.read_bytes():
+                temporary.unlink()
+                continue
+        effective_staged.append((temporary, destination))
+
+    if not effective_staged:
+        return
+
+    backups: list[tuple[Path, Path]] = []
+    published: list[Path] = []
+    try:
+        for _temporary, destination in effective_staged:
+            if destination.exists():
+                backup = destination.with_name(f".{destination.name}.{os.getpid()}.bak")
+                os.replace(destination, backup)
+                backups.append((backup, destination))
+        for temporary, destination in effective_staged:
+            if temporary is not None:
+                os.replace(temporary, destination)
+                published.append(destination)
+    except Exception:
+        for destination in published:
+            try:
+                destination.unlink()
+            except FileNotFoundError:
+                pass
+        for backup, destination in reversed(backups):
+            if backup.exists():
+                os.replace(backup, destination)
+        raise
+    else:
+        for backup, _destination in backups:
+            backup.unlink(missing_ok=True)
+
+
 def is_valid_mrs_wildcard(pattern: str) -> bool:
     """
     Mihomo MRS (DomainSet) requires that '*' wildcard must occupy the entire label
@@ -254,90 +296,54 @@ def convert_yaml_to_mrs(
     session: requests.Session | None = None,
     repo: str = "ssxxs1/geosite",
 ) -> dict:
-    base_name = yaml_path.name.replace("_clash.yaml", "")
+    base_name = yaml_path.name.removesuffix("_clash.yaml")
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-    # If YAML doesn't exist locally, attempt Release download fallback
-    if not yaml_path.exists() or yaml_path.stat().st_size == 0:
-        print(f"[提示] 本地未找到 {yaml_path.name}，正在尝试从 GitHub Release 下载兜底...")
-        if not fetch_release_file(yaml_path.name, yaml_path, session=session, repo=repo):
-            # If even YAML is not in Release, try downloading existing .mrs directly
-            direct_mrs = output_dir / f"{base_name}.mrs"
-            if fetch_release_file(direct_mrs.name, direct_mrs, session=session, repo=repo):
-                return {
-                    "name": base_name,
-                    "domains": 0,
-                    "ips_raw": 0,
-                    "ips_collapsed": 0,
-                    "others": 0,
-                    "files": [direct_mrs.name],
-                    "status": "RECOVERED_FROM_RELEASE",
-                }
-            raise FileNotFoundError(f"Neither local file nor release asset found for {yaml_path.name}")
+    with tempfile.TemporaryDirectory(prefix=".mrs-", dir=output_dir) as directory:
+        staging = Path(directory)
+        staged = []
+        status = "OK"
+        if not yaml_path.is_file() or not yaml_path.stat().st_size:
+            staged_yaml = staging / yaml_path.name
+            if not fetch_release_file(yaml_path.name, staged_yaml, session=session, repo=repo):
+                raise FileNotFoundError(f"No local or Release YAML found for {yaml_path.name}")
+            staged.append((staged_yaml, yaml_path))
+            yaml_path = staged_yaml
+            status = "RECOVERED_FROM_RELEASE"
 
-    domain_rules, ip_rules, other_rules = parse_clash_yaml(yaml_path)
+        domain_rules, ip_rules, other_rules = parse_clash_yaml(yaml_path)
+        domain_name = f"{base_name}_domain.mrs" if ip_rules else f"{base_name}.mrs"
+        ip_name = f"{base_name}_ip.mrs" if domain_rules else f"{base_name}.mrs"
+        generated_files = []
+        collapsed = 0
 
-    has_domains = len(domain_rules) > 0
-    has_ips = len(ip_rules) > 0
+        if domain_rules:
+            compile_and_verify_domain_mrs(domain_rules, staging / domain_name, mihomo_cmd, verify)
+            generated_files.append(domain_name)
+        if ip_rules:
+            _, collapsed = compile_and_verify_ip_mrs(ip_rules, staging / ip_name, mihomo_cmd, verify)
+            generated_files.append(ip_name)
 
-    generated_files = []
-    stats = {
+        for name in generated_files:
+            artifact = staging / name
+            if not artifact.is_file() or not artifact.stat().st_size:
+                raise ValueError(f"Mihomo produced no data for {name}")
+            staged.append((artifact, output_dir / name))
+        for suffix in (".mrs", "_domain.mrs", "_ip.mrs"):
+            name = f"{base_name}{suffix}"
+            if name not in generated_files:
+                staged.append((None, output_dir / name))
+        publish_outputs(staged)
+
+    return {
         "name": base_name,
         "domains": len(domain_rules),
         "ips_raw": len(ip_rules),
-        "ips_collapsed": 0,
+        "ips_collapsed": collapsed,
         "others": len(other_rules),
-        "files": [],
-        "status": "OK",
+        "files": generated_files,
+        "status": status,
     }
-
-    try:
-        if has_domains and not has_ips:
-            # Pure domain ruleset -> {base_name}.mrs
-            out_mrs = output_dir / f"{base_name}.mrs"
-            compile_and_verify_domain_mrs(domain_rules, out_mrs, mihomo_cmd, verify)
-            generated_files.append(out_mrs.name)
-            for stale_name in (f"{base_name}_domain.mrs", f"{base_name}_ip.mrs"):
-                (output_dir / stale_name).unlink(missing_ok=True)
-
-        elif has_ips and not has_domains:
-            # Pure IP ruleset -> {base_name}.mrs
-            out_mrs = output_dir / f"{base_name}.mrs"
-            _, collapsed = compile_and_verify_ip_mrs(ip_rules, out_mrs, mihomo_cmd, verify)
-            stats["ips_collapsed"] = collapsed
-            generated_files.append(out_mrs.name)
-            for stale_name in (f"{base_name}_domain.mrs", f"{base_name}_ip.mrs"):
-                (output_dir / stale_name).unlink(missing_ok=True)
-
-        elif has_domains and has_ips:
-            # Mixed ruleset:
-            # 1. Domain MRS: {base_name}_domain.mrs  (no {base_name}.mrs to avoid ambiguity)
-            domain_mrs = output_dir / f"{base_name}_domain.mrs"
-            compile_and_verify_domain_mrs(domain_rules, domain_mrs, mihomo_cmd, verify)
-            generated_files.append(domain_mrs.name)
-
-            # 2. IP MRS: {base_name}_ip.mrs
-            ip_mrs = output_dir / f"{base_name}_ip.mrs"
-            _, collapsed = compile_and_verify_ip_mrs(ip_rules, ip_mrs, mihomo_cmd, verify)
-            stats["ips_collapsed"] = collapsed
-            generated_files.append(ip_mrs.name)
-
-            (output_dir / f"{base_name}.mrs").unlink(missing_ok=True)
-
-    except Exception as exc:
-        print(f"[警告] {base_name} 编译 MRS 失败 ({exc})，尝试从 Release 兜底恢复...", file=sys.stderr)
-        recovered_any = False
-        for target_name in [f"{base_name}_domain.mrs", f"{base_name}_ip.mrs", f"{base_name}.mrs"]:
-            target_path = output_dir / target_name
-            if fetch_release_file(target_name, target_path, session=session, repo=repo):
-                generated_files.append(target_name)
-                recovered_any = True
-        if recovered_any:
-            stats["status"] = "RECOVERED_FROM_RELEASE"
-        else:
-            raise
-
-    stats["files"] = generated_files
-    return stats
 
 
 def main() -> int:

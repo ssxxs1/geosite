@@ -23,7 +23,6 @@ import os
 import re
 import sys
 import time
-from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -261,99 +260,104 @@ def extract_registrable_root(domain: str) -> str:
     return ".".join(labels[-2:])
 
 
-def fetch_community_domains(url: str, session: requests.Session) -> set[str]:
-    """从 MetaCubeX YAML / List 中拉取并提取候选域名"""
-    domains = set()
-    try:
-        resp = session.get(url, timeout=12)
-        if resp.status_code != 200:
-            return domains
+class ProbeError(RuntimeError):
+    pass
 
-        text = resp.text
+
+class ProbeBlocked(ProbeError):
+    pass
+
+
+class RadarResults(dict[str, list[NewCandidate]]):
+    def __init__(self, target_count: int):
+        super().__init__()
+        self.target_count = target_count
+        self.successful_probes = 0
+        self.errors: list[str] = []
+
+
+def check_probe_response(response: requests.Response) -> None:
+    if response.status_code in (403, 429):
+        raise ProbeBlocked(f"HTTP {response.status_code}")
+    if response.status_code != 200:
+        raise ProbeError(f"HTTP {response.status_code}")
+
+
+def fetch_community_domains(url: str, session: requests.Session) -> set[str]:
+    """从 MetaCubeX YAML / List 中拉取并提取候选域名。"""
+    try:
+        response = session.get(url, timeout=12)
+        check_probe_response(response)
+        text = response.text
+        if not text.strip() or text.lstrip().startswith("<"):
+            raise ProbeError("收到空内容或 HTML")
         if text.strip().startswith(("payload:", "-")):
-            try:
-                data = yaml.safe_load(text)
-                if isinstance(data, dict) and "payload" in data:
-                    entries = data["payload"]
-                elif isinstance(data, list):
-                    entries = data
-                else:
-                    entries = text.splitlines()
-            except Exception:
-                entries = text.splitlines()
+            data = yaml.safe_load(text)
+            entries = data.get("payload") if isinstance(data, dict) else data
+            if not isinstance(entries, list):
+                raise ProbeError("YAML 缺少有效规则列表")
         else:
             entries = text.splitlines()
+    except (requests.RequestException, yaml.YAMLError) as exc:
+        raise ProbeError(str(exc)) from exc
 
-        for entry in entries:
-            if not isinstance(entry, str):
-                continue
-            line = entry.strip().lstrip("-").strip().strip("'\"")
-            if not line or line.startswith(("#", ";", "//")):
-                continue
-            parts = [p.strip() for p in line.split(",")]
-            val = parts[1] if len(parts) >= 2 else parts[0]
-            val = val.removeprefix("+.").lstrip(".").rstrip(".").lower()
-            if is_clean_rfc_domain(val):
-                domains.add(val)
-    except Exception as exc:
-        print(f"[雷达·告警] 拉取社区源失败 ({url}): {exc}", file=sys.stderr)
-
+    domains = set()
+    for entry in entries:
+        if not isinstance(entry, str):
+            continue
+        line = entry.strip().lstrip("-").strip().strip("'\"")
+        if not line or line.startswith(("#", ";", "//")):
+            continue
+        parts = [p.strip() for p in line.split(",")]
+        val = parts[1] if len(parts) >= 2 else parts[0]
+        val = val.removeprefix("+.").lstrip(".").rstrip(".").lower()
+        if is_clean_rfc_domain(val):
+            domains.add(val)
     return domains
 
 
 def fetch_ct_logs_domains(root_domain: str, session: requests.Session) -> set[str]:
-    """
-    查询公开 SSL 证书透明度日志 (优先 CertSpotter，备用 crt.sh)，
-    仅保留属于 root_domain 本身或其子域名，剔除 multi-SAN 共享证书中的无关第三方域名。
-    """
-    domains = set()
+    """查询 CT 日志，仅保留目标根域及其子域。"""
     clean_root = root_domain.lower().strip().rstrip(".")
     if not is_clean_rfc_domain(clean_root):
-        return domains
+        raise ProbeError("无效的 CT 根域")
 
-    certspotter_url = (
-        f"https://api.certspotter.com/v1/issuances?domain={clean_root}&include_subdomains=true&expand=dns_names"
+    probes = (
+        (
+            "CertSpotter",
+            f"https://api.certspotter.com/v1/issuances?domain={clean_root}&include_subdomains=true&expand=dns_names",
+            8,
+        ),
+        ("crt.sh", f"https://crt.sh/?q=%.{clean_root}&output=json", 10),
     )
-    try:
-        resp = session.get(certspotter_url, timeout=8)
-        if resp.status_code == 200:
-            data = resp.json()
+    errors = []
+    for name, url, timeout in probes:
+        try:
+            response = session.get(url, timeout=timeout)
+            check_probe_response(response)
+            data = response.json()
+            if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
+                raise ProbeError("无效的 CT 响应")
+            domains = set()
             for item in data:
-                for dns_name in item.get("dns_names", []):
-                    raw_name = dns_name.lower().strip()
-                    d = re.sub(r"^(?:\*\.)+", "", raw_name).rstrip(".")
-                    if (d == clean_root or d.endswith("." + clean_root)) and is_clean_rfc_domain(d):
-                        domains.add(d)
-            if domains:
-                return domains
-        elif resp.status_code == 429:
-            print(f"[雷达·限流] CertSpotter API 触发 429 速率限制，自动转入备用探针...", file=sys.stderr)
-    except Exception as exc:
-        print(f"[雷达·提示] CertSpotter 查询 {clean_root} 异常 ({exc})，转入备用探针", file=sys.stderr)
-
-    crtsh_url = f"https://crt.sh/?q=%.{clean_root}&output=json"
-    try:
-        resp = session.get(crtsh_url, timeout=10)
-        if resp.status_code == 200 and resp.text.startswith(("[", "{")):
-            data = resp.json()
-            for item in data:
-                name_val = item.get("name_value", "")
-                for sub in name_val.splitlines():
-                    raw_name = sub.lower().strip()
-                    d = re.sub(r"^(?:\*\.)+", "", raw_name).rstrip(".")
-                    if (d == clean_root or d.endswith("." + clean_root)) and is_clean_rfc_domain(d):
-                        domains.add(d)
-    except Exception as exc:
-        print(f"[雷达·提示] crt.sh 查询 {clean_root} 异常 ({exc})", file=sys.stderr)
-
-    return domains
+                names = item.get("dns_names", []) if name == "CertSpotter" else item.get("name_value", "").splitlines()
+                for dns_name in names:
+                    domain = re.sub(r"^(?:\*\.)+", "", dns_name.lower().strip()).rstrip(".")
+                    if (domain == clean_root or domain.endswith("." + clean_root)) and is_clean_rfc_domain(domain):
+                        domains.add(domain)
+            return domains
+        except ProbeBlocked as exc:
+            raise ProbeBlocked(f"{name} {exc}") from exc
+        except (ProbeError, requests.RequestException, ValueError, AttributeError, TypeError) as exc:
+            errors.append(f"{name}: {exc}")
+    raise ProbeError("；".join(errors))
 
 
 def run_radar_scan(
     targets: dict[str, dict[str, Any]] = RADAR_TARGETS,
     project_root: Path = Path("."),
     verbose: bool = True,
-) -> dict[str, list[NewCandidate]]:
+) -> RadarResults:
     """
     运行全量雷达扫描：
     1. 解析本地
@@ -361,12 +365,12 @@ def run_radar_scan(
     3. 运行两道漏斗（覆盖吸收 + 安全清洗）
     4. 产出有效新增候选清单
     """
+    results = RadarResults(len(targets))
+    blocked = False
     session = requests.Session()
     session.headers.update({
         "User-Agent": "Mozilla/5.0 (compatible; GeositeRadar/2.0; +https://github.com/ssxxs1/geosite)"
     })
-
-    results: dict[str, list[NewCandidate]] = defaultdict(list)
 
     for target_name, config in targets.items():
         local_rel = config["local"]
@@ -377,21 +381,30 @@ def run_radar_scan(
             print(f"\n[📡 巡检中] {target_name} ({local_rel}) - 已收录: 精确={len(rule_set.exact_domains)}, 后缀={len(rule_set.suffix_domains)}")
 
         candidates: dict[str, tuple[str, str]] = {}
-
-        for comm_url in config.get("community_sources", []):
-            src_name = Path(urlparse(comm_url).path).name
-            found_domains = fetch_community_domains(comm_url, session)
-            for d in found_domains:
-                if d not in candidates:
-                    candidates[d] = ("Community", src_name)
-
-        # 0.3s 间隔防止 CT API 突发限流
-        for ct_root in config.get("ct_roots", []):
-            time.sleep(0.3)
-            ct_domains = fetch_ct_logs_domains(ct_root, session)
-            for d in ct_domains:
-                if d not in candidates:
-                    candidates[d] = ("CT-Logs", ct_root)
+        probes = [
+            ("Community", url, Path(urlparse(url).path).name, fetch_community_domains)
+            for url in config.get("community_sources", [])
+        ] + [
+            ("CT-Logs", root, root, fetch_ct_logs_domains)
+            for root in config.get("ct_roots", [])
+        ]
+        error_count = len(results.errors)
+        for source_type, query, source_name, fetch in probes:
+            if source_type == "CT-Logs":
+                time.sleep(0.3)
+            try:
+                found = fetch(query, session)
+            except ProbeError as exc:
+                message = f"{target_name} / {source_name}: {exc}"
+                results.errors.append(message)
+                print(f"[雷达·告警] {message}", file=sys.stderr)
+                if isinstance(exc, ProbeBlocked):
+                    blocked = True
+                    break
+            else:
+                results.successful_probes += 1
+                for domain in found:
+                    candidates.setdefault(domain, (source_type, source_name))
 
         filtered_new: list[NewCandidate] = []
         covered_count = 0
@@ -441,9 +454,13 @@ def run_radar_scan(
                     print(f"     + [{c.source_type}] {c.domain} -> 建议: {c.suggested_rule}")
                 if len(filtered_new) > 5:
                     print(f"     ... 还有 {len(filtered_new) - 5} 个候选")
-        else:
-            if verbose:
-                print(f"  ✅ 库状态最新，无新资产需要同步。(已覆盖子域: {covered_count}, 垃圾拦截: {blocked_count})")
+        elif verbose:
+            if len(results.errors) > error_count:
+                print("  ⚠️ 可用来源未发现新候选，巡检存在失败。")
+            else:
+                print(f"  ✅ 未发现新候选。(已覆盖子域: {covered_count}, 垃圾拦截: {blocked_count})")
+        if blocked:
+            break
 
     session.close()
     return results
@@ -454,19 +471,31 @@ def generate_markdown_report(results: dict[str, list[NewCandidate]]) -> str:
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     total_new = sum(len(items) for items in results.values())
 
+    scan = results if isinstance(results, RadarResults) else None
+    target_count = scan.target_count if scan is not None else len(RADAR_TARGETS)
+    errors = scan.errors if scan is not None else []
     lines = [
         "## 📡 规则雷达自动化巡检报告 (Rule Radar Report)",
         f"- **巡检时间**: `{now_str}`",
-        f"- **监控规则集数量**: `{len(RADAR_TARGETS)}`",
+        f"- **监控规则集数量**: `{target_count}`",
         f"- **发现新域名候选总计**: `{total_new}`",
         "",
     ]
 
-    if total_new == 0:
-        lines.append("> ✅ **本次巡检未发现任何未收录的新业务域名。所有规则集均处于最新纯净状态！**\n")
-        return "\n".join(lines)
+    if errors:
+        status = "部分来源失败" if scan.successful_probes else "扫描失败"
+        lines.append(f"> ⚠️ **{status}**。成功探针：{scan.successful_probes}，失败探针：{len(errors)}。")
+        lines.extend(f"- {error}" for error in errors)
+        lines.append("")
 
-    lines.append("> 💡 **提示**：所有候选域名均已**自动通过子域吸收过滤**（已收录后缀的子域已被静默排除）并**通过了 `rule_filter` 遥测黑名单安全审查**。\n")
+    if total_new == 0:
+        if errors:
+            lines.append("> 可用来源未发现候选，无法确认全部来源均已检查。")
+        else:
+            lines.append("> ✅ **本次巡检未发现任何未收录的新业务域名。**")
+        return "\n".join(lines) + "\n"
+
+    lines.append("> 💡 候选已过滤被现有规则覆盖的域名。AI 分类额外应用遥测黑名单。\n")
 
     for target_name, candidates in sorted(results.items()):
         target_cfg = RADAR_TARGETS.get(target_name, {})
@@ -604,6 +633,7 @@ def main() -> None:
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"has_new_domains={'true' if total_new > 0 else 'false'}\n")
             f.write(f"new_domain_count={total_new}\n")
+            f.write(f"has_probe_errors={str(bool(results.errors)).lower()}\n")
 
 
 if __name__ == "__main__":

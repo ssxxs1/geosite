@@ -27,6 +27,42 @@ from script.magicrule_resolver import is_safe_magicrule_url
 
 
 class TestDiffRadar(unittest.TestCase):
+    def test_unavailable_probe_is_reported(self):
+        url = "https://example.com/rules.yaml"
+        targets = {"Sample": {"local": "Sample.list", "community_sources": [url]}}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch(
+            "script.diff_radar.requests.Session"
+        ) as session:
+            (Path(tmp) / "Sample.list").write_text("HOST,old.example.com\n")
+            response = session.return_value.get.return_value
+            response.status_code = 503
+            results = run_radar_scan(targets, Path(tmp), verbose=False)
+        report = generate_markdown_report(results)
+        self.assertIn("扫描失败", report)
+        self.assertIn("503", report)
+        self.assertNotIn("最新纯净状态", report)
+
+    def test_rate_limit_stops_remaining_probes_and_reports_partial_scan(self):
+        targets = {"Sample": {
+            "local": "Sample.list",
+            "community_sources": ["https://example.com/rules.list"],
+            "ct_roots": ["example.com", "example.org"],
+        }}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch(
+            "script.diff_radar.requests.Session"
+        ) as session, mock.patch("script.diff_radar.time.sleep"):
+            (Path(tmp) / "Sample.list").write_text("HOST,old.example.com\n", encoding="utf-8")
+            get = session.return_value.get
+            get.side_effect = [
+                mock.Mock(status_code=200, text="HOST,new.example.com"),
+                mock.Mock(status_code=429),
+            ]
+            results = run_radar_scan(targets, Path(tmp), verbose=False)
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual([candidate.domain for candidate in results["Sample"]], ["new.example.com"])
+        self.assertIn("部分来源失败", generate_markdown_report(results))
+        self.assertIn("429", generate_markdown_report(results))
+
     def test_is_clean_rfc_domain_security(self):
         self.assertTrue(is_clean_rfc_domain("claude.ai"))
         self.assertTrue(is_clean_rfc_domain("downloads.claude.com"))

@@ -49,6 +49,10 @@ jobs:
         run: |
           python script/diff_radar.py --output radar_report.md --save-json radar_candidates.json
 
+      - name: Flag incomplete radar scan
+        if: steps.radar.outputs.has_probe_errors == 'true'
+        run: echo '::warning::Some radar probes failed. See the workflow summary for details.'
+
       - name: Check Stale Rules (>180 Days)
         id: stale
         env:
@@ -108,14 +112,14 @@ jobs:
           fi
 
       - name: Send Custom SMTP Email (Optional)
-        if: always() && (steps.radar.outputs.has_new_domains == 'true' || steps.stale.outputs.has_stale_rules == 'true') && env.SMTP_SERVER != ''
+        if: always() && (steps.radar.outputs.has_new_domains == 'true' || steps.radar.outputs.has_probe_errors == 'true' || steps.stale.outputs.has_stale_rules == 'true') && env.SMTP_SERVER != ''
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT || 465 }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          subject: "📡 [Geosite 巡检战报] 发现新规则集候选域名 / 上游活跃度告警"
+          subject: "📡 [Geosite 巡检战报] 规则候选 / 探针异常 / 上游陈旧"
           body: file://radar_report.md
           to: ${{ secrets.NOTIFICATION_EMAIL || secrets.SMTP_USERNAME }}
           from: "Geosite Radar Sentinel <${{ secrets.SMTP_USERNAME }}>"
