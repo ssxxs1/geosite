@@ -91,6 +91,7 @@
         "chatgpt",
         "chatgpt-async-webps-prod",
         "codex",
+        "geminiweb-pa.clients",
         "labs.google",
         "notebooklm.google",
         "openai",

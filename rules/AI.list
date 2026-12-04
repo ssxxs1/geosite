@@ -1,15 +1,15 @@
 # NAME: AI
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:52 UTC
+# UPDATED: 2026-12-04 02:58:41 UTC
 # HOST: 81
-# HOST-KEYWORD: 10
+# HOST-KEYWORD: 11
 # HOST-SUFFIX: 312
 # HOST-WILDCARD: 14
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP6-CIDR: 5
-# TOTAL: 459
+# TOTAL: 460
 
 HOST,account.jetbrains.com
 HOST,accounts.spacex.ai
@@ -96,6 +96,7 @@ HOST-KEYWORD,alkalimakersuite-pa.clients6.google.com
 HOST-KEYWORD,chatgpt
 HOST-KEYWORD,chatgpt-async-webps-prod
 HOST-KEYWORD,codex
+HOST-KEYWORD,geminiweb-pa.clients
 HOST-KEYWORD,labs.google
 HOST-KEYWORD,notebooklm.google
 HOST-KEYWORD,openai

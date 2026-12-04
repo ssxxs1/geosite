@@ -1,14 +1,14 @@
 # NAME: Facebook
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:44
+# UPDATED: 2026-12-04 02:58:30
 # DOMAIN: 1
 # DOMAIN-KEYWORD: 2
 # DOMAIN-SUFFIX: 550
 # IP-ASN: 1
 # IP-CIDR: 99
-# IP-CIDR6: 42
-# TOTAL: 695
+# IP-CIDR6: 44
+# TOTAL: 697
 
 payload:
 - DOMAIN,fbcdn-a.akamaihd.net
@@ -668,18 +668,18 @@ payload:
 - IP-CIDR6,2620:10d:c090::/44,no-resolve
 - IP-CIDR6,2a03:2880::/32,no-resolve
 - IP-CIDR6,2a03:2887:ff00::/48,no-resolve
-- IP-CIDR6,2a03:2887:ff03::/48,no-resolve
-- IP-CIDR6,2a03:2887:ff05::/48,no-resolve
-- IP-CIDR6,2a03:2887:ff06::/47,no-resolve
+- IP-CIDR6,2a03:2887:ff04::/46,no-resolve
 - IP-CIDR6,2a03:2887:ff09::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff0a::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff1b::/48,no-resolve
+- IP-CIDR6,2a03:2887:ff1d::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff1e::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff20::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff22::/47,no-resolve
 - IP-CIDR6,2a03:2887:ff27::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff28::/46,no-resolve
 - IP-CIDR6,2a03:2887:ff2e::/47,no-resolve
+- IP-CIDR6,2a03:2887:ff30::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff33::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff37::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff38::/46,no-resolve
@@ -689,7 +689,9 @@ payload:
 - IP-CIDR6,2a03:2887:ff48::/46,no-resolve
 - IP-CIDR6,2a03:2887:ff4d::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff4e::/47,no-resolve
-- IP-CIDR6,2a03:2887:ff50::/45,no-resolve
+- IP-CIDR6,2a03:2887:ff51::/48,no-resolve
+- IP-CIDR6,2a03:2887:ff52::/47,no-resolve
+- IP-CIDR6,2a03:2887:ff54::/46,no-resolve
 - IP-CIDR6,2a03:2887:ff58::/47,no-resolve
 - IP-CIDR6,2a03:2887:ff5a::/48,no-resolve
 - IP-CIDR6,2a03:2887:ff5f::/48,no-resolve
