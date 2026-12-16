@@ -3,14 +3,20 @@
     {
       "domain": [
         "ai.google.dev",
+        "aicode.clients.google.com",
+        "aicode.clients6.google.com",
         "aicode.googleapis.com",
         "aida.googleapis.com",
         "aisandbox-pa.googleapis.com",
         "aistudio.google.com",
+        "alkalicore-pa.clients.google.com",
         "alkalicore-pa.clients6.google.com",
+        "alkalimakersuite-pa.clients.google.com",
         "alkalimakersuite-pa.clients6.google.com",
         "antigravity-pa.googleapis.com",
+        "antigravity.google.com",
         "antigravity.googleapis.com",
+        "antigravity.static.usercontent.goog",
         "appsgenaiserver-pa.clients.google.com",
         "appsgenaiserver-pa.clients6.google.com",
         "appsgenaiserver-pa.googleapis.com",
@@ -34,6 +40,7 @@
         "opal.google.com",
         "robinfrontend-pa.googleapis.com",
         "stitch.withgoogle.com",
+        "webchannel-alkalimakersuite-pa.clients.google.com",
         "webchannel-alkalimakersuite-pa.clients6.google.com"
       ]
     },
@@ -48,6 +55,7 @@
         "flow.google",
         "gemini.google",
         "gemini.google.com",
+        "gemma.ai",
         "generativeai.google",
         "jules.google",
         "labs.google",

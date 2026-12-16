@@ -1,21 +1,27 @@
 # NAME: Gemini
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:13
-# DOMAIN: 33
-# DOMAIN-SUFFIX: 16
-# TOTAL: 49
+# UPDATED: 2026-12-16 07:59:42
+# DOMAIN: 40
+# DOMAIN-SUFFIX: 17
+# TOTAL: 57
 
 payload:
 - DOMAIN,ai.google.dev
+- DOMAIN,aicode.clients.google.com
+- DOMAIN,aicode.clients6.google.com
 - DOMAIN,aicode.googleapis.com
 - DOMAIN,aida.googleapis.com
 - DOMAIN,aisandbox-pa.googleapis.com
 - DOMAIN,aistudio.google.com
+- DOMAIN,alkalicore-pa.clients.google.com
 - DOMAIN,alkalicore-pa.clients6.google.com
+- DOMAIN,alkalimakersuite-pa.clients.google.com
 - DOMAIN,alkalimakersuite-pa.clients6.google.com
 - DOMAIN,antigravity-pa.googleapis.com
+- DOMAIN,antigravity.google.com
 - DOMAIN,antigravity.googleapis.com
+- DOMAIN,antigravity.static.usercontent.goog
 - DOMAIN,appsgenaiserver-pa.clients.google.com
 - DOMAIN,appsgenaiserver-pa.clients6.google.com
 - DOMAIN,appsgenaiserver-pa.googleapis.com
@@ -39,6 +45,7 @@ payload:
 - DOMAIN,opal.google.com
 - DOMAIN,robinfrontend-pa.googleapis.com
 - DOMAIN,stitch.withgoogle.com
+- DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 - DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 - DOMAIN-SUFFIX,ai.studio
 - DOMAIN-SUFFIX,antigravity-unleash.goog
@@ -49,6 +56,7 @@ payload:
 - DOMAIN-SUFFIX,flow.google
 - DOMAIN-SUFFIX,gemini.google
 - DOMAIN-SUFFIX,gemini.google.com
+- DOMAIN-SUFFIX,gemma.ai
 - DOMAIN-SUFFIX,generativeai.google
 - DOMAIN-SUFFIX,jules.google
 - DOMAIN-SUFFIX,labs.google

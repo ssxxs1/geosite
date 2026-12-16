@@ -1,27 +1,30 @@
 # NAME: AI
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-16 06:50:39 UTC
-# HOST: 77
+# UPDATED: 2026-12-16 08:00:15 UTC
+# HOST: 81
 # HOST-KEYWORD: 11
-# HOST-SUFFIX: 318
+# HOST-SUFFIX: 321
 # HOST-WILDCARD: 19
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP6-CIDR: 5
-# TOTAL: 467
+# TOTAL: 474
 
 HOST,account.jetbrains.com
 HOST,accounts.spacex.ai
+HOST,aicode.clients.google.com
+HOST,alkalicore-pa.clients.google.com
+HOST,alkalimakersuite-pa.clients.google.com
 HOST,anthropic-com.ghost.io
 HOST,anthropic.com.cdn.cloudflare.net
+HOST,antigravity.static.usercontent.goog
 HOST,anysphere-binaries.s3.us-east-1.amazonaws.com
 HOST,api.hyperbolic.xyz
 HOST,api.jetbrains.cloud
 HOST,appcatalyst.pa.googleapis.com
 HOST,appsgenaiserver-pa.clients.google.com
 HOST,appsgenaiserver-pa.googleapis.com
-HOST,cdn.openaimerge.com
 HOST,clio-assets.adobe.com
 HOST,connect.facebook.net
 HOST,copilot-proxy.githubusercontent.com
@@ -86,6 +89,7 @@ HOST,servd-anthropic-website.b-cdn.net
 HOST,sydney.bing.com
 HOST,trae-api-sg.mchost.guru
 HOST,trae-api-us.mchost.guru
+HOST,webchannel-alkalimakersuite-pa.clients.google.com
 HOST,workos.imgix.net
 HOST,wps.apple.com
 HOST-KEYWORD,alkalimakersuite-pa.clients6.google.com
@@ -256,6 +260,7 @@ HOST-SUFFIX,geller-pa.googleapis.com
 HOST-SUFFIX,gemini.google
 HOST-SUFFIX,gemini.google.com
 HOST-SUFFIX,gemini.gstatic.com
+HOST-SUFFIX,gemma.ai
 HOST-SUFFIX,generativeai.google
 HOST-SUFFIX,generativelanguage.googleapis.com
 HOST-SUFFIX,genspark.ai
@@ -341,6 +346,7 @@ HOST-SUFFIX,openai.org
 HOST-SUFFIX,openaiapi-site.azureedge.net
 HOST-SUFFIX,openaiapi.com
 HOST-SUFFIX,openaicom.imgix.net
+HOST-SUFFIX,openaimerge.com
 HOST-SUFFIX,openart.ai
 HOST-SUFFIX,opencode.ai
 HOST-SUFFIX,openrouter.ai
@@ -363,6 +369,7 @@ HOST-SUFFIX,robinfrontend-pa.googleapis.com
 HOST-SUFFIX,runway.com
 HOST-SUFFIX,runwayml.com
 HOST-SUFFIX,search.windows.net
+HOST-SUFFIX,searchgpt.com
 HOST-SUFFIX,secretmanager.googleapis.com
 HOST-SUFFIX,sensei.adobe.io
 HOST-SUFFIX,senseicore.adobe.io

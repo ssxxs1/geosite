@@ -1,14 +1,14 @@
 # NAME: OpenAI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:43:49
+# UPDATED: 2026-12-16 07:59:42
 # DOMAIN: 6
 # DOMAIN-KEYWORD: 4
-# DOMAIN-SUFFIX: 19
+# DOMAIN-SUFFIX: 21
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP-CIDR6: 1
-# TOTAL: 34
+# TOTAL: 36
 
 payload:
 - DOMAIN,openai-api.arkoselabs.com
@@ -38,6 +38,8 @@ payload:
 - DOMAIN-SUFFIX,openai.org
 - DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 - DOMAIN-SUFFIX,openaicom.imgix.net
+- DOMAIN-SUFFIX,openaimerge.com
+- DOMAIN-SUFFIX,searchgpt.com
 - DOMAIN-SUFFIX,sora.com
 - DOMAIN-SUFFIX,turn.livekit.cloud
 - IP-ASN,401518
