@@ -1,14 +1,14 @@
 # NAME: Facebook
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-04 02:58:30 UTC
+# UPDATED: 2026-12-16 06:50:30 UTC
 # HOST: 1
 # HOST-KEYWORD: 2
 # HOST-SUFFIX: 550
 # IP-ASN: 1
 # IP-CIDR: 99
-# IP6-CIDR: 44
-# TOTAL: 697
+# IP6-CIDR: 43
+# TOTAL: 696
 
 HOST,fbcdn-a.akamaihd.net
 HOST-KEYWORD,facebook
@@ -678,7 +678,6 @@ IP6-CIDR,2a03:2887:ff22::/47,no-resolve
 IP6-CIDR,2a03:2887:ff27::/48,no-resolve
 IP6-CIDR,2a03:2887:ff28::/46,no-resolve
 IP6-CIDR,2a03:2887:ff2e::/47,no-resolve
-IP6-CIDR,2a03:2887:ff30::/48,no-resolve
 IP6-CIDR,2a03:2887:ff33::/48,no-resolve
 IP6-CIDR,2a03:2887:ff37::/48,no-resolve
 IP6-CIDR,2a03:2887:ff38::/46,no-resolve

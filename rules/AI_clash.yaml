@@ -1,22 +1,21 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-04 02:58:41
-# DOMAIN: 81
+# UPDATED: 2026-12-16 06:50:39
+# DOMAIN: 77
 # DOMAIN-KEYWORD: 11
-# DOMAIN-SUFFIX: 312
-# DOMAIN-WILDCARD: 14
+# DOMAIN-SUFFIX: 318
+# DOMAIN-WILDCARD: 19
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP-CIDR6: 5
-# TOTAL: 460
+# TOTAL: 467
 
 payload:
 - DOMAIN,account.jetbrains.com
 - DOMAIN,accounts.spacex.ai
 - DOMAIN,anthropic-com.ghost.io
 - DOMAIN,anthropic.com.cdn.cloudflare.net
-- DOMAIN,antigravity-pa.googleapis.com
 - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
 - DOMAIN,api.hyperbolic.xyz
 - DOMAIN,api.jetbrains.cloud
@@ -41,7 +40,6 @@ payload:
 - DOMAIN,firefly-cliov2.adobe.com
 - DOMAIN,firefly-ps.adobe.io
 - DOMAIN,firefly.adobe.com
-- DOMAIN,flow.google.com
 - DOMAIN,gateway.bingviz.microsoft.net
 - DOMAIN,gateway.bingviz.microsoftapp.net
 - DOMAIN,geminiweb-pa.clients.google.com
@@ -51,7 +49,6 @@ payload:
 - DOMAIN,images.workoscdn.com
 - DOMAIN,in.appcenter.ms
 - DOMAIN,jules.googleapis.com
-- DOMAIN,labstailwind.pa.googleapis.com
 - DOMAIN,location.microsoft.com
 - DOMAIN,login.live.com
 - DOMAIN,login.microsoftonline.com
@@ -63,7 +60,6 @@ payload:
 - DOMAIN,mds-cdn.infra.adobesensei.io
 - DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 - DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
-- DOMAIN,notebooklm-pa.googleapis.com
 - DOMAIN,oauth.account.jetbrains.com
 - DOMAIN,odc.officeapps.live.com
 - DOMAIN,openai.qualtrics.com
@@ -120,6 +116,7 @@ payload:
 - DOMAIN-SUFFIX,ant.dev
 - DOMAIN-SUFFIX,anthropic.com
 - DOMAIN-SUFFIX,anthropic.team
+- DOMAIN-SUFFIX,antigravity-pa.googleapis.com
 - DOMAIN-SUFFIX,antigravity-unleash.goog
 - DOMAIN-SUFFIX,antigravity.google
 - DOMAIN-SUFFIX,antigravity.google.com
@@ -250,6 +247,8 @@ payload:
 - DOMAIN-SUFFIX,fireflies.ai
 - DOMAIN-SUFFIX,fireworks.ai
 - DOMAIN-SUFFIX,flow.google
+- DOMAIN-SUFFIX,flow.google.com
+- DOMAIN-SUFFIX,flowmusic.app
 - DOMAIN-SUFFIX,g.ai
 - DOMAIN-SUFFIX,gamma.app
 - DOMAIN-SUFFIX,gateway.ai.cloudflare.com
@@ -295,6 +294,7 @@ payload:
 - DOMAIN-SUFFIX,krea.ai
 - DOMAIN-SUFFIX,labs.google
 - DOMAIN-SUFFIX,labs.google.com
+- DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 - DOMAIN-SUFFIX,leonardo.ai
 - DOMAIN-SUFFIX,lh3.google.com
 - DOMAIN-SUFFIX,lh3.googleusercontent.com
@@ -320,6 +320,7 @@ payload:
 - DOMAIN-SUFFIX,muse.ai
 - DOMAIN-SUFFIX,notebook.google
 - DOMAIN-SUFFIX,notebook.google.com
+- DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
 - DOMAIN-SUFFIX,notebooklm.cloud.google.com
 - DOMAIN-SUFFIX,notebooklm.google
 - DOMAIN-SUFFIX,notebooklm.google.com
@@ -373,6 +374,7 @@ payload:
 - DOMAIN-SUFFIX,smoot.apple.com
 - DOMAIN-SUFFIX,sora.com
 - DOMAIN-SUFFIX,speech.googleapis.com
+- DOMAIN-SUFFIX,stitched.dev
 - DOMAIN-SUFFIX,strawberrybrowserapi.xyz
 - DOMAIN-SUFFIX,strawberrybucket.xyz
 - DOMAIN-SUFFIX,stripe.com
@@ -418,6 +420,8 @@ payload:
 - DOMAIN-SUFFIX,zeetings.com
 - DOMAIN-WILDCARD,*-pa.clients*.google.com
 - DOMAIN-WILDCARD,*-pa.googleapis.com
+- DOMAIN-WILDCARD,*-pa.sandbox.googleapis.com
+- DOMAIN-WILDCARD,*.pa.googleapis.com
 - DOMAIN-WILDCARD,antigravity*.us-central*.run.app
 - DOMAIN-WILDCARD,chatgpt*.azurefd.net
 - DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
@@ -426,10 +430,13 @@ payload:
 - DOMAIN-WILDCARD,lcontent-*.googleapis.com
 - DOMAIN-WILDCARD,lh*.google.com
 - DOMAIN-WILDCARD,lh*.googleusercontent.com
+- DOMAIN-WILDCARD,opal.*google.com
 - DOMAIN-WILDCARD,openaiapi*.azurefd.net
 - DOMAIN-WILDCARD,openaicom*.*.windows.net
 - DOMAIN-WILDCARD,openaicom*.azurefd.net
 - DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net
+- DOMAIN-WILDCARD,stax.*google.com
+- DOMAIN-WILDCARD,stitch.*google.com
 - IP-ASN,399358
 - IP-ASN,401518
 - IP-CIDR,102.37.57.54/32,no-resolve

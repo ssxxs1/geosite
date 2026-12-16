@@ -1,13 +1,13 @@
 # NAME: Google
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:46
-# DOMAIN: 244
+# UPDATED: 2026-12-16 06:50:32
+# DOMAIN: 250
 # DOMAIN-KEYWORD: 5
-# DOMAIN-SUFFIX: 898
+# DOMAIN-SUFFIX: 901
 # IP-CIDR: 4
 # IP-CIDR6: 1
-# TOTAL: 1152
+# TOTAL: 1161
 
 payload:
 - DOMAIN,2mdn-cn.net
@@ -15,7 +15,11 @@ payload:
 - DOMAIN,admob-cn.com
 - DOMAIN,adservice.google.com
 - DOMAIN,ai.google.dev
+- DOMAIN,aicode.clients.google.com
+- DOMAIN,aicode.clients6.google.com
+- DOMAIN,alkalicore-pa.clients.google.com
 - DOMAIN,alkalicore-pa.clients6.google.com
+- DOMAIN,alkalimakersuite-pa.clients.google.com
 - DOMAIN,alkalimakersuite-pa.clients6.google.com
 - DOMAIN,alt1-mtalk.google.com
 - DOMAIN,alt2-mtalk.google.com
@@ -29,6 +33,7 @@ payload:
 - DOMAIN,android.googlesource.com
 - DOMAIN,antigravity-pa.googleapis.com
 - DOMAIN,antigravity.googleapis.com
+- DOMAIN,antigravity.static.usercontent.goog
 - DOMAIN,app-analytics-services.com
 - DOMAIN,app-measurement-cn.com
 - DOMAIN,app-measurement.com
@@ -244,6 +249,7 @@ payload:
 - DOMAIN,update.googleapis.com
 - DOMAIN,voice.telephony.goog
 - DOMAIN,wear.googleapis.com
+- DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 - DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 - DOMAIN,www-google-analytics.l.google.com
 - DOMAIN,www-googletagmanager.l.google.com
@@ -465,6 +471,7 @@ payload:
 - DOMAIN-SUFFIX,doubleclick-cn.net
 - DOMAIN-SUFFIX,doubleclick.cn
 - DOMAIN-SUFFIX,doubleclick.com
+- DOMAIN-SUFFIX,doubleclick.ne.jp
 - DOMAIN-SUFFIX,doubleclick.net
 - DOMAIN-SUFFIX,episodic.com
 - DOMAIN-SUFFIX,fastlane.ci
@@ -485,6 +492,7 @@ payload:
 - DOMAIN-SUFFIX,froogle.com
 - DOMAIN-SUFFIX,fuchsia.dev
 - DOMAIN-SUFFIX,g-tun.com
+- DOMAIN-SUFFIX,g.ai
 - DOMAIN-SUFFIX,g.cn
 - DOMAIN-SUFFIX,g.co
 - DOMAIN-SUFFIX,g.dev
@@ -990,6 +998,7 @@ payload:
 - DOMAIN-SUFFIX,xn--p8j9a0d9c9a.xn--q9jyb4c
 - DOMAIN-SUFFIX,xplr.co
 - DOMAIN-SUFFIX,youtu.be
+- DOMAIN-SUFFIX,youtube-3rd-party.com
 - DOMAIN-SUFFIX,youtube-nocookie.com
 - DOMAIN-SUFFIX,youtube.ae
 - DOMAIN-SUFFIX,youtube.al

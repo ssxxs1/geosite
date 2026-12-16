@@ -1,21 +1,20 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-04 02:58:26
-# HOST: 81
-# HOST-SUFFIX: 312
+# UPDATED: 2026-12-16 06:50:27
+# HOST: 77
+# HOST-SUFFIX: 318
 # HOST-KEYWORD: 11
-# HOST-WILDCARD: 14
+# HOST-WILDCARD: 19
 # IP-CIDR: 35
 # IP6-CIDR: 5
 # IP-ASN: 2
-# TOTAL: 460
+# TOTAL: 467
 
 HOST,account.jetbrains.com
 HOST,accounts.spacex.ai
 HOST,anthropic-com.ghost.io
 HOST,anthropic.com.cdn.cloudflare.net
-HOST,antigravity-pa.googleapis.com
 HOST,anysphere-binaries.s3.us-east-1.amazonaws.com
 HOST,api.hyperbolic.xyz
 HOST,api.jetbrains.cloud
@@ -40,7 +39,6 @@ HOST,firefly-ai.adobe.io
 HOST,firefly-cliov2.adobe.com
 HOST,firefly-ps.adobe.io
 HOST,firefly.adobe.com
-HOST,flow.google.com
 HOST,gateway.bingviz.microsoft.net
 HOST,gateway.bingviz.microsoftapp.net
 HOST,geminiweb-pa.clients.google.com
@@ -50,7 +48,6 @@ HOST,humb.apple.com
 HOST,images.workoscdn.com
 HOST,in.appcenter.ms
 HOST,jules.googleapis.com
-HOST,labstailwind.pa.googleapis.com
 HOST,location.microsoft.com
 HOST,login.live.com
 HOST,login.microsoftonline.com
@@ -62,7 +59,6 @@ HOST,mask.apple-dns.net
 HOST,mds-cdn.infra.adobesensei.io
 HOST,meta-ohttp-config-prod.fastly-edge.com
 HOST,meta-ohttp-relay-prod.fastly-edge.com
-HOST,notebooklm-pa.googleapis.com
 HOST,oauth.account.jetbrains.com
 HOST,odc.officeapps.live.com
 HOST,openai.qualtrics.com
@@ -108,6 +104,7 @@ HOST-SUFFIX,aiva.ai
 HOST-SUFFIX,ant.dev
 HOST-SUFFIX,anthropic.com
 HOST-SUFFIX,anthropic.team
+HOST-SUFFIX,antigravity-pa.googleapis.com
 HOST-SUFFIX,antigravity-unleash.goog
 HOST-SUFFIX,antigravity.google
 HOST-SUFFIX,antigravity.google.com
@@ -238,6 +235,8 @@ HOST-SUFFIX,firebase.studio
 HOST-SUFFIX,fireflies.ai
 HOST-SUFFIX,fireworks.ai
 HOST-SUFFIX,flow.google
+HOST-SUFFIX,flow.google.com
+HOST-SUFFIX,flowmusic.app
 HOST-SUFFIX,g.ai
 HOST-SUFFIX,gamma.app
 HOST-SUFFIX,gateway.ai.cloudflare.com
@@ -283,6 +282,7 @@ HOST-SUFFIX,klingai.com
 HOST-SUFFIX,krea.ai
 HOST-SUFFIX,labs.google
 HOST-SUFFIX,labs.google.com
+HOST-SUFFIX,labstailwind.pa.googleapis.com
 HOST-SUFFIX,leonardo.ai
 HOST-SUFFIX,lh3.google.com
 HOST-SUFFIX,lh3.googleusercontent.com
@@ -308,6 +308,7 @@ HOST-SUFFIX,msunlimitedcloudsummit.com
 HOST-SUFFIX,muse.ai
 HOST-SUFFIX,notebook.google
 HOST-SUFFIX,notebook.google.com
+HOST-SUFFIX,notebooklm-pa.googleapis.com
 HOST-SUFFIX,notebooklm.cloud.google.com
 HOST-SUFFIX,notebooklm.google
 HOST-SUFFIX,notebooklm.google.com
@@ -361,6 +362,7 @@ HOST-SUFFIX,smartmockups.com
 HOST-SUFFIX,smoot.apple.com
 HOST-SUFFIX,sora.com
 HOST-SUFFIX,speech.googleapis.com
+HOST-SUFFIX,stitched.dev
 HOST-SUFFIX,strawberrybrowserapi.xyz
 HOST-SUFFIX,strawberrybucket.xyz
 HOST-SUFFIX,stripe.com
@@ -417,6 +419,8 @@ HOST-KEYWORD,openaicom
 HOST-KEYWORD,siri
 HOST-WILDCARD,*-pa.clients*.google.com
 HOST-WILDCARD,*-pa.googleapis.com
+HOST-WILDCARD,*-pa.sandbox.googleapis.com
+HOST-WILDCARD,*.pa.googleapis.com
 HOST-WILDCARD,antigravity*.us-central*.run.app
 HOST-WILDCARD,chatgpt*.azurefd.net
 HOST-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
@@ -425,10 +429,13 @@ HOST-WILDCARD,encrypted-tbn*.gstatic.com
 HOST-WILDCARD,lcontent-*.googleapis.com
 HOST-WILDCARD,lh*.google.com
 HOST-WILDCARD,lh*.googleusercontent.com
+HOST-WILDCARD,opal.*google.com
 HOST-WILDCARD,openaiapi*.azurefd.net
 HOST-WILDCARD,openaicom*.*.windows.net
 HOST-WILDCARD,openaicom*.azurefd.net
 HOST-WILDCARD,scontent-*.xx.fbcdn.net
+HOST-WILDCARD,stax.*google.com
+HOST-WILDCARD,stitch.*google.com
 IP-CIDR,102.37.57.54/32,no-resolve
 IP-CIDR,108.59.2.24/32,no-resolve
 IP-CIDR,116.203.151.74/32,no-resolve

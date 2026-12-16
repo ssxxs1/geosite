@@ -1,15 +1,15 @@
 # NAME: YouTube
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:52 UTC
+# UPDATED: 2026-12-16 06:50:39 UTC
 # HOST: 4
 # HOST-KEYWORD: 1
-# HOST-SUFFIX: 179
+# HOST-SUFFIX: 180
 # HOST-WILDCARD: 3
 # IP-CIDR: 2
 # IP6-CIDR: 1
 # USER-AGENT: 7
-# TOTAL: 197
+# TOTAL: 198
 
 HOST,music.youtube.com
 HOST,youtubei.googleapis.com
@@ -26,6 +26,7 @@ HOST-SUFFIX,video.google.com
 HOST-SUFFIX,wide-youtube.l.google.com
 HOST-SUFFIX,withyoutube.com
 HOST-SUFFIX,youtu.be
+HOST-SUFFIX,youtube-3rd-party.com
 HOST-SUFFIX,youtube-nocookie.com
 HOST-SUFFIX,youtube-ui.l.google.com
 HOST-SUFFIX,youtube.ae
