@@ -13,14 +13,17 @@
         "gateway.bingviz.microsoft.net",
         "gateway.bingviz.microsoftapp.net",
         "ms-sso.copilot.microsoft.com",
+        "onboarding.copilot.microsoft.com",
         "partner.copilot.microsoft.com",
         "production-copilot-host-westus.webpubsub.azure.com",
         "s.copilot.microsoft.com",
-        "sydney.bing.com"
+        "sydney.bing.com",
+        "www.copilot.microsoft.com"
       ]
     },
     {
       "domain_suffix": [
+        "copilot.com",
         "githubcopilot.com"
       ]
     }

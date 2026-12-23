@@ -24,6 +24,27 @@ from script.convert_to_mrs import convert_yaml_to_mrs
 
 
 class TestRuleFilter(unittest.TestCase):
+    def test_china_limit_includes_supplement_after_deduplication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "cn-lite.list"
+            source.write_text("www.example.com\n+.example.net\n+.didiglobal.com\n", encoding="utf-8")
+            args = (f"{source}#China", root, mock.Mock())
+            with mock.patch("main.CHINA_RULE_LIMIT", 25):
+                convert_source(*args, compile_srs=False, compile_mrs=False)
+                output = root / "China.list"
+                before = output.read_text(encoding="utf-8")
+                self.assertIn("HOST,www.example.com\n", before)
+                self.assertIn("HOST-SUFFIX,example.net\n", before)
+                self.assertEqual(before.count("HOST-SUFFIX,didiglobal.com\n"), 1)
+                self.assertIn("HOST-SUFFIX,qwen.ai\n", before)
+                self.assertIn("# IP-CIDR: 17\n", before)
+                self.assertIn("# IP6-CIDR: 4\n", before)
+                source.write_text("a.example.com\nb.example.com\nc.example.com\n", encoding="utf-8")
+                with self.assertRaisesRegex(ConversionError, "China.*26.*25"):
+                    convert_source(*args, compile_srs=False, compile_mrs=False)
+                self.assertEqual(output.read_text(encoding="utf-8"), before)
+
     def test_strict_build_does_not_restore_a_partial_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

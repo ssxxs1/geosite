@@ -26,6 +26,8 @@ from script.rule_filter import (
 )
 
 _MAGICRULE_RESOLVER: MagicRuleResolver | None = None
+CHINA_RULE_LIMIT = 10_000
+CHINA_SUPPLEMENT = Path(__file__).resolve().parent / "Private" / "ChinaSupplement.list"
 
 
 def get_magicrule_resolver(session: requests.Session) -> MagicRuleResolver:
@@ -624,6 +626,9 @@ def convert_source(
                 supp_ips = sum(1 for r in supp_rules if r[0] in {"ip-cidr", "ip-cidr6"})
                 print(f"[多源融合] {base_name}: 成功吸收 MagicRule 补充规则 (总条目: {before_count} -> {len(raw_rules)}, 补充 IP: {supp_ips})")
 
+    if base_name == "China":
+        raw_rules.extend(parse_source(str(CHINA_SUPPLEMENT), session))
+
     if is_ai_ruleset(base_name):
         cleaned_rules = []
         for r in raw_rules:
@@ -635,6 +640,9 @@ def convert_source(
         rules = deduplicate_rules(cleaned_rules)
     else:
         rules = deduplicate_rules(raw_rules)
+
+    if base_name == "China" and len(rules) > CHINA_RULE_LIMIT:
+        raise ConversionError(f"China 合并去重后共 {len(rules)} 条，超过上限 {CHINA_RULE_LIMIT}")
 
     sing_box_rules, sing_box_stats = convert_for_target(rules, "sing-box")
     mihomo_rules, mihomo_stats = convert_for_target(rules, "mihomo")

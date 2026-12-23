@@ -1,10 +1,10 @@
 # NAME: Copilot
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:14 UTC
-# HOST: 15
-# HOST-SUFFIX: 1
-# TOTAL: 16
+# UPDATED: 2026-12-23 02:37:58 UTC
+# HOST: 17
+# HOST-SUFFIX: 2
+# TOTAL: 19
 
 HOST,auth.copilot.microsoft.com
 HOST,copilot-proxy.githubusercontent.com
@@ -17,8 +17,11 @@ HOST,edgeservices.bing.com
 HOST,gateway.bingviz.microsoft.net
 HOST,gateway.bingviz.microsoftapp.net
 HOST,ms-sso.copilot.microsoft.com
+HOST,onboarding.copilot.microsoft.com
 HOST,partner.copilot.microsoft.com
 HOST,production-copilot-host-westus.webpubsub.azure.com
 HOST,s.copilot.microsoft.com
 HOST,sydney.bing.com
+HOST,www.copilot.microsoft.com
+HOST-SUFFIX,copilot.com
 HOST-SUFFIX,githubcopilot.com

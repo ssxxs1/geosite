@@ -1,0 +1,26 @@
+# China 本地补充，与 DustinWin cn-lite 合并后统一编译。
+HOST-SUFFIX,didiglobal.com
+HOST-SUFFIX,qwen.ai
+
+# 沿用原 China 规则集的 IP 段，保留 no-resolve。
+IP-CIDR,1.255.62.0/24,no-resolve
+IP-CIDR,101.32.104.0/21,no-resolve
+IP-CIDR,101.32.118.0/23,no-resolve
+IP-CIDR,101.32.96.0/20,no-resolve
+IP-CIDR,119.28.28.28/32,no-resolve
+IP-CIDR,120.195.181.180/32,no-resolve
+IP-CIDR,129.226.0.0/16,no-resolve
+IP-CIDR,182.254.116.0/24,no-resolve
+IP-CIDR,183.128.0.0/11,no-resolve
+IP-CIDR,183.131.48.0/20,no-resolve
+IP-CIDR,185.188.32.0/22,no-resolve
+IP-CIDR,185.188.32.0/24,no-resolve
+IP-CIDR,185.188.33.0/24,no-resolve
+IP-CIDR,185.188.34.0/24,no-resolve
+IP-CIDR,185.188.35.0/24,no-resolve
+IP-CIDR,203.205.238.0/23,no-resolve
+IP-CIDR,203.205.254.0/23,no-resolve
+IP6-CIDR,2a0b:b580::/48,no-resolve
+IP6-CIDR,2a0b:b581::/48,no-resolve
+IP6-CIDR,2a0b:b582::/48,no-resolve
+IP6-CIDR,2a0b:b583::/48,no-resolve
