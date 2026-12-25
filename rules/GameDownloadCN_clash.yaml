@@ -1,10 +1,10 @@
 # NAME: GameDownloadCN
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 08:33:52
+# UPDATED: 2026-12-25 05:55:23
 # DOMAIN: 3
-# DOMAIN-SUFFIX: 16
-# TOTAL: 19
+# DOMAIN-SUFFIX: 14
+# TOTAL: 17
 
 payload:
 - DOMAIN,alibaba.cdn.steampipe.steamcontent.com
@@ -22,7 +22,5 @@ payload:
 - DOMAIN-SUFFIX,st.dl.pinyuncloud.com
 - DOMAIN-SUFFIX,steamchina.com
 - DOMAIN-SUFFIX,steampowered.com.8686c.com
-- DOMAIN-SUFFIX,steamserver.net
 - DOMAIN-SUFFIX,steamstatic.com.8686c.com
-- DOMAIN-SUFFIX,steamusercontent.com
 - DOMAIN-SUFFIX,wmsjsteam.com

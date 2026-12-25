@@ -1,16 +1,14 @@
 # NAME: GitHub
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:45 UTC
-# HOST: 33
+# UPDATED: 2026-12-25 05:55:24 UTC
+# HOST: 31
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 38
-# TOTAL: 72
+# TOTAL: 70
 
-HOST,copilot-proxy.githubusercontent.com
 HOST,copilot-telemetry-service.githubusercontent.com
 HOST,copilot-telemetry.githubusercontent.com
-HOST,copilot-workspace.githubnext.com
 HOST,copilotprodattachments.blob.core.windows.net
 HOST,github-api.arkoselabs.com
 HOST,github-cloud.s3.amazonaws.com

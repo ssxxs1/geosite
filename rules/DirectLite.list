@@ -1,10 +1,10 @@
 # NAME: DirectLite
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-18 09:21:04 UTC
+# UPDATED: 2026-12-25 05:55:34 UTC
 # HOST: 10
-# HOST-SUFFIX: 158
-# TOTAL: 168
+# HOST-SUFFIX: 155
+# TOTAL: 165
 
 HOST,cdn.jsdelivr.net
 HOST,dns.weixin.qq.com.cn
@@ -147,10 +147,7 @@ HOST-SUFFIX,pthome.net
 HOST-SUFFIX,ptsbao.club
 HOST-SUFFIX,qbittorrent.org
 HOST-SUFFIX,redacted.ch
-HOST-SUFFIX,rednote.com
-HOST-SUFFIX,rednotecdn.com
 HOST-SUFFIX,researchgate.net
-HOST-SUFFIX,rnote.com
 HOST-SUFFIX,runningman-fan.com
 HOST-SUFFIX,sandai.net
 HOST-SUFFIX,sciencedirect.com

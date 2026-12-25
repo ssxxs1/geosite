@@ -1,10 +1,10 @@
 # NAME: EA
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:43 UTC
-# HOST: 8
+# UPDATED: 2026-12-25 05:55:23 UTC
+# HOST: 6
 # HOST-SUFFIX: 163
-# TOTAL: 171
+# TOTAL: 169
 
 HOST,cloudsync-prod.s3.amazonaws.com
 HOST,ea.tt.omtrdc.net
@@ -12,8 +12,6 @@ HOST,eaasserts-a.akamaihd.net
 HOST,eaassets-a.akamaihd.net
 HOST,origin-a.akamaihd.net
 HOST,originasserts.akamaized.net
-HOST,rtm.tnt-ea.com
-HOST,ssl-lvlt.cdn.ea.com
 HOST-SUFFIX,anthemgame.com
 HOST-SUFFIX,anthemthegame.com
 HOST-SUFFIX,apexlegends.com

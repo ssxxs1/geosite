@@ -1,10 +1,10 @@
 # NAME: EA
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:43
-# DOMAIN: 8
+# UPDATED: 2026-12-25 05:55:23
+# DOMAIN: 6
 # DOMAIN-SUFFIX: 163
-# TOTAL: 171
+# TOTAL: 169
 
 payload:
 - DOMAIN,cloudsync-prod.s3.amazonaws.com
@@ -13,8 +13,6 @@ payload:
 - DOMAIN,eaassets-a.akamaihd.net
 - DOMAIN,origin-a.akamaihd.net
 - DOMAIN,originasserts.akamaized.net
-- DOMAIN,rtm.tnt-ea.com
-- DOMAIN,ssl-lvlt.cdn.ea.com
 - DOMAIN-SUFFIX,anthemgame.com
 - DOMAIN-SUFFIX,anthemthegame.com
 - DOMAIN-SUFFIX,apexlegends.com
