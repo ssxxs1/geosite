@@ -1,12 +1,12 @@
 # NAME: China
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-23 02:37:58 UTC
+# UPDATED: 2026-12-26 14:36:05 UTC
 # HOST: 513
-# HOST-SUFFIX: 6358
+# HOST-SUFFIX: 6360
 # IP-CIDR: 17
 # IP6-CIDR: 4
-# TOTAL: 6892
+# TOTAL: 6894
 
 HOST,2mdn-cn.net
 HOST,2mdn.net
@@ -2897,6 +2897,7 @@ HOST-SUFFIX,geekpark.net
 HOST-SUFFIX,geektool.top
 HOST-SUFFIX,geely.com
 HOST-SUFFIX,geetest.com
+HOST-SUFFIX,geevisit.com
 HOST-SUFFIX,gei6.com
 HOST-SUFFIX,geilicdn.com
 HOST-SUFFIX,gelaiyun.net
@@ -2985,6 +2986,7 @@ HOST-SUFFIX,growingio.com
 HOST-SUFFIX,grzq.com
 HOST-SUFFIX,gsadds.com
 HOST-SUFFIX,gseen.com
+HOST-SUFFIX,gsensebot.com
 HOST-SUFFIX,gslbdns.com
 HOST-SUFFIX,gslbdns.net
 HOST-SUFFIX,gszq.com

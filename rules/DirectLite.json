@@ -3,6 +3,8 @@
     {
       "domain": [
         "cdn.jsdelivr.net",
+        "devimages-cdn.apple.com",
+        "dl.delivery.mp.microsoft.com",
         "dns.weixin.qq.com.cn",
         "download.developer.apple.com",
         "iosapps.itunes.apple.com",
@@ -10,6 +12,7 @@
         "myip.ipip.net",
         "osxapps.itunes.apple.com",
         "play-edge.itunes.apple.com",
+        "sylvan.apple.com",
         "time.apple.com",
         "tysdk.95516.com"
       ]
@@ -67,6 +70,7 @@
         "dl.delivery.apple.com",
         "doi.org",
         "download.maxmind.com",
+        "download.windowsupdate.com",
         "dscloud.biz",
         "dscloud.me",
         "dscloud.mobi",
@@ -109,6 +113,7 @@
         "hudbt.hust.edu.cn",
         "i234.me",
         "icetorrent.org",
+        "icloud-content.com",
         "ieee.org",
         "j99.info",
         "jiasule.com",
