@@ -1,13 +1,11 @@
 # NAME: ChinaMedia
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:10 UTC
-# HOST: 4
-# HOST-SUFFIX: 69
-# TOTAL: 73
+# UPDATED: 2026-12-26 15:05:30 UTC
+# HOST: 2
+# HOST-SUFFIX: 65
+# TOTAL: 67
 
-HOST,msg.video.qiyi.com
-HOST,msg2.video.qiyi.com
 HOST,upos-hz-mirrorakam.akamaized.net
 HOST,ykimg.alicdn.com
 HOST-SUFFIX,71.am
@@ -35,7 +33,6 @@ HOST-SUFFIX,bilivideo.cn
 HOST-SUFFIX,bilivideo.com
 HOST-SUFFIX,bilivideo.net
 HOST-SUFFIX,cmvideo.cn
-HOST-SUFFIX,cvideo.video.qq.com
 HOST-SUFFIX,film.qq.com
 HOST-SUFFIX,hdslb.com
 HOST-SUFFIX,hdslb.org
@@ -67,11 +64,8 @@ HOST-SUFFIX,snssdk.com
 HOST-SUFFIX,soku.com
 HOST-SUFFIX,tc.qq.com
 HOST-SUFFIX,tudou.com
-HOST-SUFFIX,tvideo.video.qq.com
 HOST-SUFFIX,v.qq.com
 HOST-SUFFIX,video.qq.com
-HOST-SUFFIX,voddottccp.tc.qq.com
-HOST-SUFFIX,vv.video.qq.com
 HOST-SUFFIX,wetv.vip
 HOST-SUFFIX,wetvinfo.com
 HOST-SUFFIX,ykimg.com

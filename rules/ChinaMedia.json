@@ -2,8 +2,6 @@
   "rules": [
     {
       "domain": [
-        "msg.video.qiyi.com",
-        "msg2.video.qiyi.com",
         "upos-hz-mirrorakam.akamaized.net",
         "ykimg.alicdn.com"
       ]
@@ -35,7 +33,6 @@
         "bilivideo.com",
         "bilivideo.net",
         "cmvideo.cn",
-        "cvideo.video.qq.com",
         "film.qq.com",
         "hdslb.com",
         "hdslb.org",
@@ -67,11 +64,8 @@
         "soku.com",
         "tc.qq.com",
         "tudou.com",
-        "tvideo.video.qq.com",
         "v.qq.com",
         "video.qq.com",
-        "voddottccp.tc.qq.com",
-        "vv.video.qq.com",
         "wetv.vip",
         "wetvinfo.com",
         "ykimg.com",

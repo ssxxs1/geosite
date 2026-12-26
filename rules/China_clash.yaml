@@ -1,12 +1,12 @@
 # NAME: China
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-26 14:36:05
+# UPDATED: 2026-12-26 15:05:30
 # DOMAIN: 513
 # DOMAIN-SUFFIX: 6360
-# IP-CIDR: 17
+# IP-CIDR: 11
 # IP-CIDR6: 4
-# TOTAL: 6894
+# TOTAL: 6888
 
 payload:
 - DOMAIN,2mdn-cn.net
@@ -6883,7 +6883,6 @@ payload:
 - DOMAIN-SUFFIX,zzzcaculator.top
 - DOMAIN-SUFFIX,zzzmap.com
 - IP-CIDR,1.255.62.0/24,no-resolve
-- IP-CIDR,101.32.104.0/21,no-resolve
 - IP-CIDR,101.32.118.0/23,no-resolve
 - IP-CIDR,101.32.96.0/20,no-resolve
 - IP-CIDR,119.28.28.28/32,no-resolve
@@ -6891,12 +6890,7 @@ payload:
 - IP-CIDR,129.226.0.0/16,no-resolve
 - IP-CIDR,182.254.116.0/24,no-resolve
 - IP-CIDR,183.128.0.0/11,no-resolve
-- IP-CIDR,183.131.48.0/20,no-resolve
 - IP-CIDR,185.188.32.0/22,no-resolve
-- IP-CIDR,185.188.32.0/24,no-resolve
-- IP-CIDR,185.188.33.0/24,no-resolve
-- IP-CIDR,185.188.34.0/24,no-resolve
-- IP-CIDR,185.188.35.0/24,no-resolve
 - IP-CIDR,203.205.238.0/23,no-resolve
 - IP-CIDR,203.205.254.0/23,no-resolve
 - IP-CIDR6,2a0b:b580::/48,no-resolve

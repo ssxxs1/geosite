@@ -1,14 +1,12 @@
 # NAME: ChinaMedia
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-11-27 01:42:10
-# DOMAIN: 4
-# DOMAIN-SUFFIX: 69
-# TOTAL: 73
+# UPDATED: 2026-12-26 15:05:30
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 65
+# TOTAL: 67
 
 payload:
-- DOMAIN,msg.video.qiyi.com
-- DOMAIN,msg2.video.qiyi.com
 - DOMAIN,upos-hz-mirrorakam.akamaized.net
 - DOMAIN,ykimg.alicdn.com
 - DOMAIN-SUFFIX,71.am
@@ -36,7 +34,6 @@ payload:
 - DOMAIN-SUFFIX,bilivideo.com
 - DOMAIN-SUFFIX,bilivideo.net
 - DOMAIN-SUFFIX,cmvideo.cn
-- DOMAIN-SUFFIX,cvideo.video.qq.com
 - DOMAIN-SUFFIX,film.qq.com
 - DOMAIN-SUFFIX,hdslb.com
 - DOMAIN-SUFFIX,hdslb.org
@@ -68,11 +65,8 @@ payload:
 - DOMAIN-SUFFIX,soku.com
 - DOMAIN-SUFFIX,tc.qq.com
 - DOMAIN-SUFFIX,tudou.com
-- DOMAIN-SUFFIX,tvideo.video.qq.com
 - DOMAIN-SUFFIX,v.qq.com
 - DOMAIN-SUFFIX,video.qq.com
-- DOMAIN-SUFFIX,voddottccp.tc.qq.com
-- DOMAIN-SUFFIX,vv.video.qq.com
 - DOMAIN-SUFFIX,wetv.vip
 - DOMAIN-SUFFIX,wetvinfo.com
 - DOMAIN-SUFFIX,ykimg.com

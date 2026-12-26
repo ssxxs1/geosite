@@ -1,10 +1,10 @@
 # NAME: DirectLite
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-26 14:36:17 UTC
+# UPDATED: 2026-12-26 15:05:40 UTC
 # HOST: 13
-# HOST-SUFFIX: 157
-# TOTAL: 170
+# HOST-SUFFIX: 156
+# TOTAL: 169
 
 HOST,cdn.jsdelivr.net
 HOST,devimages-cdn.apple.com
@@ -25,7 +25,6 @@ HOST-SUFFIX,52pt.site
 HOST-SUFFIX,acg.rip
 HOST-SUFFIX,aidoru-online.me
 HOST-SUFFIX,alpharatio.cc
-HOST-SUFFIX,amazonaws.com
 HOST-SUFFIX,animebytes.tv
 HOST-SUFFIX,anquan.org
 HOST-SUFFIX,anthelion.me
