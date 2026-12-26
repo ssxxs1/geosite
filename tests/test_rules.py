@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ipaddress
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,13 +25,35 @@ from script.convert_to_mrs import convert_yaml_to_mrs
 
 
 class TestRuleFilter(unittest.TestCase):
+    def test_local_china_sources_have_no_covered_rules(self):
+        private = Path(__file__).resolve().parents[1] / "Private"
+        for name in ("ChinaMedia.list", "ChinaSupplement.list"):
+            with self.subTest(name=name):
+                lines = (private / name).read_text(encoding="utf-8").splitlines()
+                entries = [rule for line in lines if (rule := parse_rule_entry(line))]
+                self.assertEqual(len(entries), len(set(entries)))
+                suffixes = {(value, opts) for kind, value, opts in entries if kind == "domain-suffix"}
+                networks = [(ipaddress.ip_network(value), opts) for kind, value, opts in entries
+                            if kind in ("ip-cidr", "ip-cidr6")]
+                for kind, value, opts in entries:
+                    if kind in ("domain", "domain-suffix"):
+                        for suffix, flags in suffixes:
+                            if flags == opts:
+                                self.assertFalse(value.endswith("." + suffix), (value, suffix))
+                                if kind == "domain":
+                                    self.assertNotEqual(value, suffix)
+                for net, opts in networks:
+                    for other, flags in networks:
+                        if net.version == other.version and opts == flags and net != other:
+                            self.assertFalse(net.subnet_of(other), (net, other))
+
     def test_china_limit_includes_supplement_after_deduplication(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "cn-lite.list"
             source.write_text("www.example.com\n+.example.net\n+.didiglobal.com\n", encoding="utf-8")
             args = (f"{source}#China", root, mock.Mock())
-            with mock.patch("main.CHINA_RULE_LIMIT", 25):
+            with mock.patch("main.CHINA_RULE_LIMIT", 19):
                 convert_source(*args, compile_srs=False, compile_mrs=False)
                 output = root / "China.list"
                 before = output.read_text(encoding="utf-8")
@@ -38,10 +61,10 @@ class TestRuleFilter(unittest.TestCase):
                 self.assertIn("HOST-SUFFIX,example.net\n", before)
                 self.assertEqual(before.count("HOST-SUFFIX,didiglobal.com\n"), 1)
                 self.assertIn("HOST-SUFFIX,qwen.ai\n", before)
-                self.assertIn("# IP-CIDR: 17\n", before)
+                self.assertIn("# IP-CIDR: 11\n", before)
                 self.assertIn("# IP6-CIDR: 4\n", before)
                 source.write_text("a.example.com\nb.example.com\nc.example.com\n", encoding="utf-8")
-                with self.assertRaisesRegex(ConversionError, "China.*26.*25"):
+                with self.assertRaisesRegex(ConversionError, "China.*20.*19"):
                     convert_source(*args, compile_srs=False, compile_mrs=False)
                 self.assertEqual(output.read_text(encoding="utf-8"), before)
 
@@ -291,7 +314,8 @@ class TestRuleFilter(unittest.TestCase):
         # Local paths & magicrule://
         self.assertEqual(resolve_base_name("Private/Gemini.list"), "Gemini")
         self.assertEqual(resolve_base_name("Private/Copilot.list"), "Copilot")
-        self.assertEqual(resolve_base_name("Private/SystemOTA.list"), "SystemOTA")
+        self.assertEqual(resolve_base_name("apple-update.yaml#SystemOTA"), "SystemOTA")
+        self.assertEqual(resolve_base_name("steam@cn.yaml#GameDownloadCN"), "GameDownloadCN")
         self.assertEqual(resolve_base_name("Private/ChinaMedia.list"), "ChinaMedia")
         self.assertEqual(resolve_base_name("magicrule://Direct#Direct"), "Direct")
         self.assertEqual(resolve_base_name("magicrule://Direct"), "Direct")

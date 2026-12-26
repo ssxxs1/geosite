@@ -201,7 +201,6 @@ HOST-SUFFIX, oracle.com, DIRECT
 HOST-SUFFIX, oraclecloud.com, DIRECT
 HOST-SUFFIX, oracleimg.com, DIRECT
 HOST-SUFFIX, aws.amazon.com, DIRECT
-HOST-SUFFIX, amazonaws.com, DIRECT
 HOST-SUFFIX, awsstatic.com, DIRECT
 HOST-SUFFIX, awsapps.com, DIRECT
 HOST-SUFFIX, aws, DIRECT

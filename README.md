@@ -73,6 +73,13 @@ python3 main.py
 
 ---
 
+### 规则源与订阅兼容性
+
+- 以 `links.txt` 确认每个发布名称的输入。维护 `SystemOTA` 和 `GameDownloadCN` 时检查其中的 `apple-update.yaml` 和 `steam@cn.yaml`，不再维护同名的 Private 副本。
+- `China` 合并 `Private/ChinaSupplement.list`。补充文件中的 11 个 IPv4 和 4 个 IPv6 网段保留 `no-resolve`，按相同选项去除已覆盖的子网。
+- 同时含域名和 IP 的 Mihomo 二进制规则会分别生成 `*_domain.mrs` 和 `*_ip.mrs`，对应 `domain` 和 `ipcidr`。只订阅前者会漏掉 IP 条件。使用 `*_clash.yaml` 的客户端可通过一个 classical 规则集读取两类条件，无需再为同一策略重复加载 IP 文件。
+- `rules/` 由构建流程管理。即使两个来源当前生成相同的 IP 文件，也要保留各自的发布名称，避免破坏订阅或丢失后续上游差异。
+
 ## ⚙️ 仓库配置指南
 
 ### 1. 必须开启的工作流读写权限
