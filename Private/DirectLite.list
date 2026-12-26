@@ -1,7 +1,7 @@
 # NAME: Direct_Lite
 # AUTHOR: Antigravity & User
-# DESCRIPTION: 精简纯净版直连规则（仅保留 PT下载、NAS远程、公共静态CDN、学术数据库，剔除有害Apple/Google定位拦截）
-# UPDATED: 2026-11-05
+# DESCRIPTION: 精简纯净版直连规则（含 PT 下载、NAS 远程、静态 CDN、学术数据库、系统下载与 iCloud 文件传输）
+# UPDATED: 2026-12-26
 
 # === Private Tracker (PT 下载站 Tracker) ===
 HOST-SUFFIX, 52pt.site, DIRECT
@@ -160,8 +160,19 @@ HOST, iosapps.itunes.apple.com, DIRECT
 HOST, play-edge.itunes.apple.com, DIRECT
 
 # 3. 开发者大文件资源 (Xcode/SDK) 与全球大文件分发
+HOST, devimages-cdn.apple.com, DIRECT
 HOST, download.developer.apple.com, DIRECT
 HOST-SUFFIX, dl.delivery.apple.com, DIRECT
+
+# 4. Apple TV 航拍屏保
+HOST, sylvan.apple.com, DIRECT
+
+# 5. iCloud 照片与文件传输，保留 iCloud 网关和 Apple 智能的原有分流
+HOST-SUFFIX, icloud-content.com, DIRECT
+
+# === Windows 更新下载 ===
+HOST-SUFFIX, download.windowsupdate.com, DIRECT
+HOST, dl.delivery.mp.microsoft.com, DIRECT
 
 # === Apple 纯净国内安全时间服务 (严禁放入任何定位/AI/私有云网关) ===
 HOST, time.apple.com, DIRECT
