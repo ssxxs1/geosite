@@ -1,12 +1,14 @@
 # NAME: DirectLite
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-25 05:55:34 UTC
-# HOST: 10
-# HOST-SUFFIX: 155
-# TOTAL: 165
+# UPDATED: 2026-12-26 14:36:17 UTC
+# HOST: 13
+# HOST-SUFFIX: 157
+# TOTAL: 170
 
 HOST,cdn.jsdelivr.net
+HOST,devimages-cdn.apple.com
+HOST,dl.delivery.mp.microsoft.com
 HOST,dns.weixin.qq.com.cn
 HOST,download.developer.apple.com
 HOST,iosapps.itunes.apple.com
@@ -14,6 +16,7 @@ HOST,lanhu-axure-file.oss-cn-beijing.aliyuncs.com
 HOST,myip.ipip.net
 HOST,osxapps.itunes.apple.com
 HOST,play-edge.itunes.apple.com
+HOST,sylvan.apple.com
 HOST,time.apple.com
 HOST,tysdk.95516.com
 HOST-SUFFIX,115.com
@@ -67,6 +70,7 @@ HOST-SUFFIX,diskstation.me
 HOST-SUFFIX,dl.delivery.apple.com
 HOST-SUFFIX,doi.org
 HOST-SUFFIX,download.maxmind.com
+HOST-SUFFIX,download.windowsupdate.com
 HOST-SUFFIX,dscloud.biz
 HOST-SUFFIX,dscloud.me
 HOST-SUFFIX,dscloud.mobi
@@ -109,6 +113,7 @@ HOST-SUFFIX,hitpt.com
 HOST-SUFFIX,hudbt.hust.edu.cn
 HOST-SUFFIX,i234.me
 HOST-SUFFIX,icetorrent.org
+HOST-SUFFIX,icloud-content.com
 HOST-SUFFIX,ieee.org
 HOST-SUFFIX,j99.info
 HOST-SUFFIX,jiasule.com
