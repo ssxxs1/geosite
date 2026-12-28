@@ -1,0 +1,34 @@
+版权与自动化访问声明
+Copyright and automated access notice
+
+本声明仅适用于本仓库中相关权利人有权许可的原创内容。除另有明确授权外，
+权利人保留所有权利。本声明不授予通用开源许可。
+
+未经相关权利人事先书面许可，不授权 Anthropic、其代理或代表其行事者，
+也不授权任何人使用 Claude 模型、服务或工具，对上述内容进行自动抓取、
+扫描、索引、批量提取或自动化分析。该限制包括通过 ClaudeBot、
+Claude-SearchBot、Claude-User、Claude Code 或 Claude API 进行的上述操作，
+以及为训练、微调或评估 Claude 模型而收集或处理上述内容。
+
+第三方代码、数据、规则及其衍生部分仍适用各自的许可和归属要求。
+本声明不改变已合法授予的权利、托管平台条款明确授予的权利或适用法律
+保障的权利，也不对其他工具施加同类专项限制。
+
+This notice applies only to original material in this repository that the
+respective rights holders are entitled to license. All rights are reserved
+except as separately granted. This notice grants no general open-source
+license.
+
+Without prior written permission from the relevant rights holders, no
+permission is granted to Anthropic or anyone acting on its behalf, or to
+anyone using Claude models, services or tools, to crawl, scan, index,
+bulk-extract or automatically analyze the covered material. This reservation
+includes such use through ClaudeBot, Claude-SearchBot, Claude-User, Claude
+Code or the Claude API, as well as collection or processing of this material
+for training, fine-tuning or evaluating Claude models.
+
+Third-party code, data, rules and their derivative portions remain subject
+to their respective licenses and attribution requirements. This notice does
+not override rights previously granted, rights expressly provided by the
+hosting platform's terms, or rights under applicable law. It imposes no
+corresponding tool-specific restriction on other tools.
