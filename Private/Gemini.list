@@ -1,7 +1,7 @@
 # NAME: Gemini
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-16 15:58:00
+# UPDATED: 2026-12-28 09:07:11
 
 HOST,ai.google.dev
 HOST,aicode.clients.google.com
@@ -61,3 +61,9 @@ HOST-SUFFIX,notebook.google
 HOST-SUFFIX,notebooklm.google
 HOST-SUFFIX,opal.google
 HOST-SUFFIX,proactivebackend-pa.googleapis.com
+
+# --- 规则雷达自动发现 (2026-12-28) ---
+HOST,alkalimakersuiteapplets.pa.clients.google.com
+HOST-SUFFIX,g.ai
+HOST-SUFFIX,ai.dev
+HOST,alkalimakersuiteapplets.pa.clients6.google.com
