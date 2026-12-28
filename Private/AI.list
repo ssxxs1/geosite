@@ -1,9 +1,9 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-16 07:59:34
-# HOST: 81
-# HOST-SUFFIX: 321
+# UPDATED: 2026-12-28 10:37:01
+# HOST: 87
+# HOST-SUFFIX: 315
 # HOST-KEYWORD: 11
 # HOST-WILDCARD: 19
 # IP-CIDR: 35
@@ -12,7 +12,9 @@
 # TOTAL: 474
 
 HOST,account.jetbrains.com
+HOST,accounts.meta.com
 HOST,accounts.spacex.ai
+HOST,accountscenter.meta.com
 HOST,aicode.clients.google.com
 HOST,alkalicore-pa.clients.google.com
 HOST,alkalimakersuite-pa.clients.google.com
@@ -25,6 +27,9 @@ HOST,api.jetbrains.cloud
 HOST,appcatalyst.pa.googleapis.com
 HOST,appsgenaiserver-pa.clients.google.com
 HOST,appsgenaiserver-pa.googleapis.com
+HOST,ar.graph.meta.com
+HOST,auth.meta.com
+HOST,b-graph.facebook.com
 HOST,clio-assets.adobe.com
 HOST,connect.facebook.net
 HOST,copilot-proxy.githubusercontent.com
@@ -42,13 +47,16 @@ HOST,firefly-ai.adobe.io
 HOST,firefly-cliov2.adobe.com
 HOST,firefly-ps.adobe.io
 HOST,firefly.adobe.com
+HOST,gateway.accountscenter.meta.com
 HOST,gateway.bingviz.microsoft.net
 HOST,gateway.bingviz.microsoftapp.net
 HOST,geminiweb-pa.clients.google.com
 HOST,generativelanguage.mtls.googleapis.com
+HOST,graph.facebook.com
 HOST,http-intake.logs.us5.datadoghq.com
 HOST,humb.apple.com
 HOST,images.workoscdn.com
+HOST,imagine.meta.com
 HOST,in.appcenter.ms
 HOST,jules.googleapis.com
 HOST,location.microsoft.com
@@ -60,8 +68,7 @@ HOST,mask-api.icloud.com
 HOST,mask-t.apple-dns.net
 HOST,mask.apple-dns.net
 HOST,mds-cdn.infra.adobesensei.io
-HOST,meta-ohttp-config-prod.fastly-edge.com
-HOST,meta-ohttp-relay-prod.fastly-edge.com
+HOST,meta.graph.meta.com
 HOST,oauth.account.jetbrains.com
 HOST,odc.officeapps.live.com
 HOST,openai.qualtrics.com
@@ -79,7 +86,6 @@ HOST,pre-signed-firefly-prod.s3-accelerate.amazonaws.com
 HOST,pre-signed-firefly-prod.s3.amazonaws.com
 HOST,production-copilot-host-westus.webpubsub.azure.com
 HOST,production-openaicom-storage.azureedge.net
-HOST,production.museai.com
 HOST,q.eu-central-1.amazonaws.com
 HOST,q.us-east-1.amazonaws.com
 HOST,r.bing.com
@@ -128,7 +134,6 @@ HOST-SUFFIX,apple-relay.mask.apple-dns.net
 HOST-SUFFIX,arc.net
 HOST-SUFFIX,arkoselabs.com
 HOST-SUFFIX,asana.biz
-HOST-SUFFIX,atmeta.com
 HOST-SUFFIX,augment.com
 HOST-SUFFIX,augmentcode.com
 HOST-SUFFIX,auth0.com
@@ -227,10 +232,8 @@ HOST-SUFFIX,enhancv.com
 HOST-SUFFIX,ethyca.com
 HOST-SUFFIX,eu-discoveryengine.googleapis.com
 HOST-SUFFIX,eu-discoveryengine.mtls.googleapis.com
-HOST-SUFFIX,facebook.com
 HOST-SUFFIX,factory.ai
 HOST-SUFFIX,fal.ai
-HOST-SUFFIX,fbcdn.net
 HOST-SUFFIX,featureassets.org
 HOST-SUFFIX,featuregates.org
 HOST-SUFFIX,feedhive.com
@@ -293,8 +296,6 @@ HOST-SUFFIX,lh3.google.com
 HOST-SUFFIX,lh3.googleusercontent.com
 HOST-SUFFIX,lh5.googleusercontent.com
 HOST-SUFFIX,livekit.cloud
-HOST-SUFFIX,llama.com
-HOST-SUFFIX,llamameta.net
 HOST-SUFFIX,lovable.dev
 HOST-SUFFIX,lovart.ai
 HOST-SUFFIX,ls.apple.com
@@ -305,7 +306,6 @@ HOST-SUFFIX,mask-h2.icloud.com
 HOST-SUFFIX,mask.icloud.com
 HOST-SUFFIX,mem.ai
 HOST-SUFFIX,meta.ai
-HOST-SUFFIX,meta.com
 HOST-SUFFIX,microsoftcloudsummit.com
 HOST-SUFFIX,midjourney.com
 HOST-SUFFIX,mistral.ai

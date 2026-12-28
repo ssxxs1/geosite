@@ -1,10 +1,10 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-16 08:00:15
-# DOMAIN: 81
+# UPDATED: 2026-12-28 10:37:14
+# DOMAIN: 87
 # DOMAIN-KEYWORD: 11
-# DOMAIN-SUFFIX: 321
+# DOMAIN-SUFFIX: 315
 # DOMAIN-WILDCARD: 19
 # IP-ASN: 2
 # IP-CIDR: 35
@@ -13,7 +13,9 @@
 
 payload:
 - DOMAIN,account.jetbrains.com
+- DOMAIN,accounts.meta.com
 - DOMAIN,accounts.spacex.ai
+- DOMAIN,accountscenter.meta.com
 - DOMAIN,aicode.clients.google.com
 - DOMAIN,alkalicore-pa.clients.google.com
 - DOMAIN,alkalimakersuite-pa.clients.google.com
@@ -26,6 +28,9 @@ payload:
 - DOMAIN,appcatalyst.pa.googleapis.com
 - DOMAIN,appsgenaiserver-pa.clients.google.com
 - DOMAIN,appsgenaiserver-pa.googleapis.com
+- DOMAIN,ar.graph.meta.com
+- DOMAIN,auth.meta.com
+- DOMAIN,b-graph.facebook.com
 - DOMAIN,clio-assets.adobe.com
 - DOMAIN,connect.facebook.net
 - DOMAIN,copilot-proxy.githubusercontent.com
@@ -43,13 +48,16 @@ payload:
 - DOMAIN,firefly-cliov2.adobe.com
 - DOMAIN,firefly-ps.adobe.io
 - DOMAIN,firefly.adobe.com
+- DOMAIN,gateway.accountscenter.meta.com
 - DOMAIN,gateway.bingviz.microsoft.net
 - DOMAIN,gateway.bingviz.microsoftapp.net
 - DOMAIN,geminiweb-pa.clients.google.com
 - DOMAIN,generativelanguage.mtls.googleapis.com
+- DOMAIN,graph.facebook.com
 - DOMAIN,http-intake.logs.us5.datadoghq.com
 - DOMAIN,humb.apple.com
 - DOMAIN,images.workoscdn.com
+- DOMAIN,imagine.meta.com
 - DOMAIN,in.appcenter.ms
 - DOMAIN,jules.googleapis.com
 - DOMAIN,location.microsoft.com
@@ -61,8 +69,7 @@ payload:
 - DOMAIN,mask-t.apple-dns.net
 - DOMAIN,mask.apple-dns.net
 - DOMAIN,mds-cdn.infra.adobesensei.io
-- DOMAIN,meta-ohttp-config-prod.fastly-edge.com
-- DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+- DOMAIN,meta.graph.meta.com
 - DOMAIN,oauth.account.jetbrains.com
 - DOMAIN,odc.officeapps.live.com
 - DOMAIN,openai.qualtrics.com
@@ -80,7 +87,6 @@ payload:
 - DOMAIN,pre-signed-firefly-prod.s3.amazonaws.com
 - DOMAIN,production-copilot-host-westus.webpubsub.azure.com
 - DOMAIN,production-openaicom-storage.azureedge.net
-- DOMAIN,production.museai.com
 - DOMAIN,q.eu-central-1.amazonaws.com
 - DOMAIN,q.us-east-1.amazonaws.com
 - DOMAIN,r.bing.com
@@ -140,7 +146,6 @@ payload:
 - DOMAIN-SUFFIX,arc.net
 - DOMAIN-SUFFIX,arkoselabs.com
 - DOMAIN-SUFFIX,asana.biz
-- DOMAIN-SUFFIX,atmeta.com
 - DOMAIN-SUFFIX,augment.com
 - DOMAIN-SUFFIX,augmentcode.com
 - DOMAIN-SUFFIX,auth0.com
@@ -239,10 +244,8 @@ payload:
 - DOMAIN-SUFFIX,ethyca.com
 - DOMAIN-SUFFIX,eu-discoveryengine.googleapis.com
 - DOMAIN-SUFFIX,eu-discoveryengine.mtls.googleapis.com
-- DOMAIN-SUFFIX,facebook.com
 - DOMAIN-SUFFIX,factory.ai
 - DOMAIN-SUFFIX,fal.ai
-- DOMAIN-SUFFIX,fbcdn.net
 - DOMAIN-SUFFIX,featureassets.org
 - DOMAIN-SUFFIX,featuregates.org
 - DOMAIN-SUFFIX,feedhive.com
@@ -305,8 +308,6 @@ payload:
 - DOMAIN-SUFFIX,lh3.googleusercontent.com
 - DOMAIN-SUFFIX,lh5.googleusercontent.com
 - DOMAIN-SUFFIX,livekit.cloud
-- DOMAIN-SUFFIX,llama.com
-- DOMAIN-SUFFIX,llamameta.net
 - DOMAIN-SUFFIX,lovable.dev
 - DOMAIN-SUFFIX,lovart.ai
 - DOMAIN-SUFFIX,ls.apple.com
@@ -317,7 +318,6 @@ payload:
 - DOMAIN-SUFFIX,mask.icloud.com
 - DOMAIN-SUFFIX,mem.ai
 - DOMAIN-SUFFIX,meta.ai
-- DOMAIN-SUFFIX,meta.com
 - DOMAIN-SUFFIX,microsoftcloudsummit.com
 - DOMAIN-SUFFIX,midjourney.com
 - DOMAIN-SUFFIX,mistral.ai
