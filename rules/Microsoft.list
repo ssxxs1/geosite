@@ -1,10 +1,10 @@
 # NAME: Microsoft
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-25 05:55:22 UTC
-# HOST: 96
+# UPDATED: 2027-01-01 21:04:25 UTC
+# HOST: 94
 # HOST-KEYWORD: 4
-# HOST-SUFFIX: 762
+# HOST-SUFFIX: 764
 # HOST-WILDCARD: 1
 # USER-AGENT: 3
 # TOTAL: 866
@@ -26,7 +26,6 @@ HOST,collaborateppe.download.prss.microsoft.com
 HOST,copilot-telemetry-service.githubusercontent.com
 HOST,copilot-telemetry.githubusercontent.com
 HOST,ctldl.windowsupdate.com
-HOST,dc.applicationinsights.azure.com
 HOST,dc.services.visualstudio.com
 HOST,default.exp-tas.com
 HOST,developer.microsoft.com
@@ -54,7 +53,6 @@ HOST,itacademy.download.prss.microsoft.com
 HOST,itacademyuat.download.prss.microsoft.com
 HOST,lex.download.prss.microsoft.com
 HOST,lexuat.download.prss.microsoft.com
-HOST,live.applicationinsights.azure.com
 HOST,mbs.download.prss.microsoft.com
 HOST,mpnbenefits.download.prss.microsoft.com
 HOST,mpnbenefitsrtl.download.prss.microsoft.com
@@ -132,6 +130,7 @@ HOST-SUFFIX,api-extractor.com
 HOST-SUFFIX,apihub-internal.cn
 HOST-SUFFIX,apisof.net
 HOST-SUFFIX,appcenter.ms
+HOST-SUFFIX,applicationinsights.azure.com
 HOST-SUFFIX,applicationinsights.io
 HOST-SUFFIX,applicationinsights.net
 HOST-SUFFIX,appserviceenvironment.cn
@@ -206,6 +205,7 @@ HOST-SUFFIX,azurecosmosdb.info
 HOST-SUFFIX,azurecosmosdb.net
 HOST-SUFFIX,azurecr-test.cn
 HOST-SUFFIX,azurecr.cn
+HOST-SUFFIX,azurecr.io
 HOST-SUFFIX,azuredatabricks.net
 HOST-SUFFIX,azuredevopslaunch.com
 HOST-SUFFIX,azuredigitaltwin.com
@@ -405,9 +405,9 @@ HOST-SUFFIX,ie9.com
 HOST-SUFFIX,imaginecup.pl
 HOST-SUFFIX,img-prod-cms-rt-microsoft-com.akamaized.net
 HOST-SUFFIX,img-s-msn-com.akamaized.net
-HOST-SUFFIX,in.applicationinsights.azure.com
 HOST-SUFFIX,ingads.com
 HOST-SUFFIX,insiderdevtour.com
+HOST-SUFFIX,int-azure-api.net
 HOST-SUFFIX,internetexplorer.co
 HOST-SUFFIX,internetexplorer.com
 HOST-SUFFIX,intunewiki.com

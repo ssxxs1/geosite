@@ -1,15 +1,15 @@
 # NAME: AI
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-28 10:37:14 UTC
-# HOST: 87
+# UPDATED: 2027-01-01 21:04:36 UTC
+# HOST: 99
 # HOST-KEYWORD: 11
-# HOST-SUFFIX: 315
+# HOST-SUFFIX: 322
 # HOST-WILDCARD: 19
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP6-CIDR: 5
-# TOTAL: 474
+# TOTAL: 493
 
 HOST,account.jetbrains.com
 HOST,accounts.meta.com
@@ -25,6 +25,7 @@ HOST,anysphere-binaries.s3.us-east-1.amazonaws.com
 HOST,api.hyperbolic.xyz
 HOST,api.jetbrains.cloud
 HOST,appcatalyst.pa.googleapis.com
+HOST,apple-carry-relay.cloudflare.com
 HOST,appsgenaiserver-pa.clients.google.com
 HOST,appsgenaiserver-pa.googleapis.com
 HOST,ar.graph.meta.com
@@ -43,6 +44,9 @@ HOST,dc-genai-access-provisioning-api.adobe.io
 HOST,dc-genai-content-platform.adobe.io
 HOST,dc-genai-persistence.adobe.io
 HOST,devv.featurebase.app
+HOST,edge-metaclaw-http.c10r.facebook.com
+HOST,edge-metaclaw.c10r.facebook.com
+HOST,ep7.facebook.com
 HOST,firefly-ai.adobe.io
 HOST,firefly-cliov2.adobe.com
 HOST,firefly-ps.adobe.io
@@ -53,22 +57,29 @@ HOST,gateway.bingviz.microsoftapp.net
 HOST,geminiweb-pa.clients.google.com
 HOST,generativelanguage.mtls.googleapis.com
 HOST,graph.facebook.com
+HOST,hatch.club
+HOST,hatch.ecto1.ai
 HOST,http-intake.logs.us5.datadoghq.com
 HOST,humb.apple.com
 HOST,images.workoscdn.com
 HOST,imagine.meta.com
 HOST,in.appcenter.ms
 HOST,jules.googleapis.com
+HOST,lens.google.com
 HOST,location.microsoft.com
 HOST,login.live.com
 HOST,login.microsoftonline.com
 HOST,m365copilot.com
 HOST,mask-api.fe.apple-dns.net
+HOST,mask-api.fe2.apple-dns.net
 HOST,mask-api.icloud.com
 HOST,mask-t.apple-dns.net
 HOST,mask.apple-dns.net
 HOST,mds-cdn.infra.adobesensei.io
+HOST,meta-ohttp-config-prod.fastly-edge.com
+HOST,meta-ohttp-relay-prod.fastly-edge.com
 HOST,meta.graph.meta.com
+HOST,node.hatch.one
 HOST,oauth.account.jetbrains.com
 HOST,odc.officeapps.live.com
 HOST,openai.qualtrics.com
@@ -92,6 +103,7 @@ HOST,r.bing.com
 HOST,self.events.data.microsoft.com
 HOST,senseimds.adobe.io
 HOST,servd-anthropic-website.b-cdn.net
+HOST,shortwave.facebook.com
 HOST,sydney.bing.com
 HOST,trae-api-sg.mchost.guru
 HOST,trae-api-us.mchost.guru
@@ -137,6 +149,7 @@ HOST-SUFFIX,api-siri-prod.apple.com
 HOST-SUFFIX,api.cognitive.azure.cn
 HOST-SUFFIX,api.cognitive.microsoft.us
 HOST-SUFFIX,api.microsoftapp.net
+HOST-SUFFIX,app.apple.com
 HOST-SUFFIX,apple-relay.akamaized.net
 HOST-SUFFIX,apple-relay.apple.com
 HOST-SUFFIX,apple-relay.cloudflare.com
@@ -289,6 +302,7 @@ HOST-SUFFIX,huggingface.co
 HOST-SUFFIX,hyperbolic.ai
 HOST-SUFFIX,ideogram.ai
 HOST-SUFFIX,inference.ml.azure.com
+HOST-SUFFIX,issuer.apple.com
 HOST-SUFFIX,jasper.ai
 HOST-SUFFIX,jetbrains.ai
 HOST-SUFFIX,jina.ai
@@ -317,11 +331,14 @@ HOST-SUFFIX,mask-h2.icloud.com
 HOST-SUFFIX,mask.icloud.com
 HOST-SUFFIX,mem.ai
 HOST-SUFFIX,meta.ai
+HOST-SUFFIX,metaaiusercontent.com
+HOST-SUFFIX,metaaivm.com
 HOST-SUFFIX,microsoftcloudsummit.com
 HOST-SUFFIX,midjourney.com
 HOST-SUFFIX,mistral.ai
 HOST-SUFFIX,msunlimitedcloudsummit.com
 HOST-SUFFIX,muse.ai
+HOST-SUFFIX,museai.com
 HOST-SUFFIX,notebook.google
 HOST-SUFFIX,notebook.google.com
 HOST-SUFFIX,notebooklm-pa.googleapis.com
@@ -366,6 +383,7 @@ HOST-SUFFIX,reclaim.ai
 HOST-SUFFIX,replicate.com
 HOST-SUFFIX,replicate.delivery
 HOST-SUFFIX,robinfrontend-pa.googleapis.com
+HOST-SUFFIX,ropes.apple.com
 HOST-SUFFIX,runway.com
 HOST-SUFFIX,runwayml.com
 HOST-SUFFIX,search.windows.net
@@ -378,6 +396,7 @@ HOST-SUFFIX,shortwave.com
 HOST-SUFFIX,slidesgo.com
 HOST-SUFFIX,smartmockups.com
 HOST-SUFFIX,smoot.apple.com
+HOST-SUFFIX,smp-device-content.apple.com
 HOST-SUFFIX,sora.com
 HOST-SUFFIX,speech.googleapis.com
 HOST-SUFFIX,stitched.dev

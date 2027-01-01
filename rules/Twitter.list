@@ -1,13 +1,16 @@
 # NAME: Twitter
 # AUTHOR: ssxxs1/geosite
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:44 UTC
+# UPDATED: 2027-01-01 21:04:27 UTC
+# HOST: 2
 # HOST-KEYWORD: 1
 # HOST-SUFFIX: 27
 # IP-CIDR: 20
 # IP6-CIDR: 3
-# TOTAL: 51
+# TOTAL: 53
 
+HOST,ads-api.twitter.com
+HOST,o30969.ingest.us.sentry.io
 HOST-KEYWORD,twitter
 HOST-SUFFIX,ads-twitter.com
 HOST-SUFFIX,cms-twdigitalassets.com

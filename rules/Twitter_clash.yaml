@@ -1,14 +1,17 @@
 # NAME: Twitter
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-02 12:02:44
+# UPDATED: 2027-01-01 21:04:27
+# DOMAIN: 2
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 27
 # IP-CIDR: 20
 # IP-CIDR6: 3
-# TOTAL: 51
+# TOTAL: 53
 
 payload:
+- DOMAIN,ads-api.twitter.com
+- DOMAIN,o30969.ingest.us.sentry.io
 - DOMAIN-KEYWORD,twitter
 - DOMAIN-SUFFIX,ads-twitter.com
 - DOMAIN-SUFFIX,cms-twdigitalassets.com

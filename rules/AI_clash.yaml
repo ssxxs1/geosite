@@ -1,15 +1,15 @@
 # NAME: AI
 # AUTHOR: ssxxs1
 # REPO: https://github.com/ssxxs1/geosite
-# UPDATED: 2026-12-28 10:37:14
-# DOMAIN: 87
+# UPDATED: 2027-01-01 21:04:36
+# DOMAIN: 99
 # DOMAIN-KEYWORD: 11
-# DOMAIN-SUFFIX: 315
+# DOMAIN-SUFFIX: 322
 # DOMAIN-WILDCARD: 19
 # IP-ASN: 2
 # IP-CIDR: 35
 # IP-CIDR6: 5
-# TOTAL: 474
+# TOTAL: 493
 
 payload:
 - DOMAIN,account.jetbrains.com
@@ -26,6 +26,7 @@ payload:
 - DOMAIN,api.hyperbolic.xyz
 - DOMAIN,api.jetbrains.cloud
 - DOMAIN,appcatalyst.pa.googleapis.com
+- DOMAIN,apple-carry-relay.cloudflare.com
 - DOMAIN,appsgenaiserver-pa.clients.google.com
 - DOMAIN,appsgenaiserver-pa.googleapis.com
 - DOMAIN,ar.graph.meta.com
@@ -44,6 +45,9 @@ payload:
 - DOMAIN,dc-genai-content-platform.adobe.io
 - DOMAIN,dc-genai-persistence.adobe.io
 - DOMAIN,devv.featurebase.app
+- DOMAIN,edge-metaclaw-http.c10r.facebook.com
+- DOMAIN,edge-metaclaw.c10r.facebook.com
+- DOMAIN,ep7.facebook.com
 - DOMAIN,firefly-ai.adobe.io
 - DOMAIN,firefly-cliov2.adobe.com
 - DOMAIN,firefly-ps.adobe.io
@@ -54,22 +58,29 @@ payload:
 - DOMAIN,geminiweb-pa.clients.google.com
 - DOMAIN,generativelanguage.mtls.googleapis.com
 - DOMAIN,graph.facebook.com
+- DOMAIN,hatch.club
+- DOMAIN,hatch.ecto1.ai
 - DOMAIN,http-intake.logs.us5.datadoghq.com
 - DOMAIN,humb.apple.com
 - DOMAIN,images.workoscdn.com
 - DOMAIN,imagine.meta.com
 - DOMAIN,in.appcenter.ms
 - DOMAIN,jules.googleapis.com
+- DOMAIN,lens.google.com
 - DOMAIN,location.microsoft.com
 - DOMAIN,login.live.com
 - DOMAIN,login.microsoftonline.com
 - DOMAIN,m365copilot.com
 - DOMAIN,mask-api.fe.apple-dns.net
+- DOMAIN,mask-api.fe2.apple-dns.net
 - DOMAIN,mask-api.icloud.com
 - DOMAIN,mask-t.apple-dns.net
 - DOMAIN,mask.apple-dns.net
 - DOMAIN,mds-cdn.infra.adobesensei.io
+- DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+- DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
 - DOMAIN,meta.graph.meta.com
+- DOMAIN,node.hatch.one
 - DOMAIN,oauth.account.jetbrains.com
 - DOMAIN,odc.officeapps.live.com
 - DOMAIN,openai.qualtrics.com
@@ -93,6 +104,7 @@ payload:
 - DOMAIN,self.events.data.microsoft.com
 - DOMAIN,senseimds.adobe.io
 - DOMAIN,servd-anthropic-website.b-cdn.net
+- DOMAIN,shortwave.facebook.com
 - DOMAIN,sydney.bing.com
 - DOMAIN,trae-api-sg.mchost.guru
 - DOMAIN,trae-api-us.mchost.guru
@@ -138,6 +150,7 @@ payload:
 - DOMAIN-SUFFIX,api.cognitive.azure.cn
 - DOMAIN-SUFFIX,api.cognitive.microsoft.us
 - DOMAIN-SUFFIX,api.microsoftapp.net
+- DOMAIN-SUFFIX,app.apple.com
 - DOMAIN-SUFFIX,apple-relay.akamaized.net
 - DOMAIN-SUFFIX,apple-relay.apple.com
 - DOMAIN-SUFFIX,apple-relay.cloudflare.com
@@ -290,6 +303,7 @@ payload:
 - DOMAIN-SUFFIX,hyperbolic.ai
 - DOMAIN-SUFFIX,ideogram.ai
 - DOMAIN-SUFFIX,inference.ml.azure.com
+- DOMAIN-SUFFIX,issuer.apple.com
 - DOMAIN-SUFFIX,jasper.ai
 - DOMAIN-SUFFIX,jetbrains.ai
 - DOMAIN-SUFFIX,jina.ai
@@ -318,11 +332,14 @@ payload:
 - DOMAIN-SUFFIX,mask.icloud.com
 - DOMAIN-SUFFIX,mem.ai
 - DOMAIN-SUFFIX,meta.ai
+- DOMAIN-SUFFIX,metaaiusercontent.com
+- DOMAIN-SUFFIX,metaaivm.com
 - DOMAIN-SUFFIX,microsoftcloudsummit.com
 - DOMAIN-SUFFIX,midjourney.com
 - DOMAIN-SUFFIX,mistral.ai
 - DOMAIN-SUFFIX,msunlimitedcloudsummit.com
 - DOMAIN-SUFFIX,muse.ai
+- DOMAIN-SUFFIX,museai.com
 - DOMAIN-SUFFIX,notebook.google
 - DOMAIN-SUFFIX,notebook.google.com
 - DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
@@ -367,6 +384,7 @@ payload:
 - DOMAIN-SUFFIX,replicate.com
 - DOMAIN-SUFFIX,replicate.delivery
 - DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+- DOMAIN-SUFFIX,ropes.apple.com
 - DOMAIN-SUFFIX,runway.com
 - DOMAIN-SUFFIX,runwayml.com
 - DOMAIN-SUFFIX,search.windows.net
@@ -379,6 +397,7 @@ payload:
 - DOMAIN-SUFFIX,slidesgo.com
 - DOMAIN-SUFFIX,smartmockups.com
 - DOMAIN-SUFFIX,smoot.apple.com
+- DOMAIN-SUFFIX,smp-device-content.apple.com
 - DOMAIN-SUFFIX,sora.com
 - DOMAIN-SUFFIX,speech.googleapis.com
 - DOMAIN-SUFFIX,stitched.dev
